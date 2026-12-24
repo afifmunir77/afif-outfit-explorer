@@ -61,7 +61,7 @@ body.m nav button{flex:none;min-height:44px}body.m .btn{min-height:44px}body.m .
 <section class="tab" id="t3"><div class="card"><div class="row" style="justify-content:space-between"><h3>Work week (Sun–Thu)</h3><button class="btn pri" onclick="renderWeek()">Regenerate</button></div><div class="mut" style="margin-bottom:8px">Unique shirts; trousers and shoes used at most twice. <label><input type="checkbox" id="wf" checked onchange="renderWeek()"> Pick outfits using Dhaka forecast highs (27–29°C). Scores use your temperature</label></div><div id="week"></div></div></section>
 <section class="tab" id="t4"><div class=card><h3>Top 10 to add to your collection</h3><div class=mut style='margin-bottom:12px'>+N is the number of new outfits scoring 85 or more under your current settings. Best is the average of the item’s 20 strongest outfits. Colour harmony for new shirts and trousers is estimated from your closest owned colour.</div><div id=gap style='display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;align-items:start'></div></div></section>
 </main>
-<script>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js></script><script>
 const mk=(sl,a)=>a.map(x=>{const o={id:x[0],label:x[1],hex:x[2],f:x[3]};if(sl=='h'){o.c=x[4];o.sm=x[5];o.wi=x[6]}else{o.pat=x[4];o.k=x[5]}if(sl=='b')o.c=x[0];return o});
 const D={s:mk('s',[['white','White','#ffffff',8],['black','Black','#1a1a1a',7],['gp','Green Pattern','#1a4a2e',4,1],['teal','Teal Blue','#2a7d8c',6],['dg','Dark Grey','#555b6e',7],['roy','Royal Blue','#2952a3',6],['red','Red','#b01c2e',5],['navy','Navy Blue','#1a2744',8],['flo','White Floral','#f7f5f0',3,1],['blue','Blue','#2e62b5',6],['olive','Light Olive','#a3a86b',6],['mar','Dark Maroon','#501000',7],['aqua','Light Aqua','#8ef7fb',4],['pink','Carnation Pink','#ffa6c9',5],['tee','White T-shirt (half sleeve)','#ffffff',3]]),
 t:mk('t',[['khaki','Khaki','#c4b49a',6],['black','Black','#1a1a1a',9],['brown','Brown','#a0784a',6],['grey','Grey','#6b7280',8],['lgrey','Light Grey','#d1d5db',7]]),
@@ -155,6 +155,34 @@ function shuffle(){const a=all().filter(x=>ok(x.o)),x=a[Math.floor(Math.random()
 function best(){const x=all().find(x=>ok(x.o));if(x)loadO(x.o)}
 function loadO(o){sel={z:'none',...o};if(!winter)sel.z='none';renderPick();rr();show(0)}function load(i){loadO(favs[i])}
 function fav(){if(!favs.some(o=>SL.every(k=>o[k]==sel[k])))favs.push({...sel});renderRes()}function setC(n){C[n]={...sel};renderCmp();show(2)}
+let V=null;
+function init3(){try{const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(260,400);const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(28,.65,.1,50);c.position.set(0,2.3,8.4);c.lookAt(0,1.8,0);
+ s.add(new THREE.HemisphereLight(0xffffff,0x666666,.85));const d=new THREE.DirectionalLight(0xffffff,.35);d.position.set(3,5,6);s.add(d);const g=new THREE.Group();g.rotation.y=.35;s.add(g);
+ const e=r.domElement;e.style.cssText='display:block;margin:8px auto;cursor:grab;touch-action:pan-y';e.setAttribute('aria-label','3D outfit preview, drag to rotate');e.tabIndex=0;const draw=()=>r.render(s,c);let x=null;
+ e.onpointerdown=v=>{x=v.clientX;e.setPointerCapture(v.pointerId)};e.onpointermove=v=>{if(x==null)return;g.rotation.y+=(v.clientX-x)*.012;x=v.clientX;draw()};e.onpointerup=e.onpointercancel=()=>x=null;
+ e.onkeydown=v=>{const k={ArrowLeft:-.3,ArrowRight:.3}[v.key];if(k){g.rotation.y+=k;draw();v.preventDefault()}};V={e,g,draw}}catch(err){V=false}}
+function tex(base,ink,kind){const c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d');q.fillStyle=base;q.fillRect(0,0,64,64);q.fillStyle=ink;
+ for(let i=4;i<64;i+=16){if(kind=='stripe')q.fillRect(i,0,3,64);else for(let j=4;j<64;j+=16){q.beginPath();q.arc(i,j,kind=='dot'?2:4,0,7);q.fill()}}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(5,3);return t}
+function m3(){const old=document.querySelector('#res svg.mq');if(!old||!window.THREE)return;if(V===null)init3();if(!V)return;
+ const G=V.g;while(G.children.length){const m=G.children[0];G.remove(m);m.geometry.dispose();if(m.material.map)m.material.map.dispose();m.material.dispose()}
+ const s=g('s',sel.s),t=g('t',sel.t),b=g('b',sel.b),h=g('h',sel.h),z=g('z',winter?sel.z:'none'),tee=s.id=='tee',hz=z.id!='none';
+ const mat=(col,map)=>new THREE.MeshStandardMaterial({color:map?'#ffffff':col,map:map||null,roughness:.85,side:THREE.DoubleSide});
+ const SH=()=>mat(s.hex,s.pat?tex(s.hex,s.id=='flo'?'#c9a84c':'#8fbf9f'):null),BZ=()=>mat(z.hex,z.pat?tex(z.hex,z.pat=='dot'?'#ffffff':'#a9aeb8',z.pat):null),SK2='#d9cdbd';
+ const add=(geo,m,x,y,q,sx,sy,sz,p)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,q);o.scale.set(sx||1,sy||1,sz||1);(p||G).add(o);return o};
+ const cy=(a,c,h,open,from,len)=>new THREE.CylinderGeometry(a,c,h,32,1,open,from,len),ball=r=>new THREE.SphereGeometry(r,24,16),box=(a,c,d)=>new THREE.BoxGeometry(a,c,d);
+ for(const k of [-1,1]){add(cy(.19,.12,1.65),mat(t.hex),k*.19,.98,0);add(ball(1),mat(h.hex),k*.2,.11,.09,.16,.12,.31);if(h.id=='ch'||h.id=='ce')add(cy(.14,.15,.3),mat(h.hex),k*.19,.28,0)}
+ add(cy(.36,.37,.28),mat(t.hex),0,1.8,0,1,1,.66);add(cy(.372,.372,.09),mat(b.hex),0,1.96,0,1,1,.67);add(box(.12,.1,.03),mat('#c9a84c'),0,1.96,.25);
+ add(cy(.49,.36,.9),SH(),0,2.45,0,1,1,.58);add(cy(.17,.49,.18),SH(),0,2.99,0,1,1,.58);
+ add(cy(.11,.12,.22),mat(SK2),0,3.15,0);add(ball(.24),mat(SK2),0,3.45,0,1,1.22,1);
+ for(const k of [-1,1]){const a=new THREE.Mesh(ball(.135),hz?BZ():SH());a.position.set(k*.49,2.9,0);a.rotation.z=k*.1;G.add(a);
+  add(cy(.135,.105,.66),hz?BZ():SH(),0,-.33,0,1,1,1,a);add(cy(.105,.08,.66),hz?BZ():tee?mat(SK2):SH(),0,-.99,0,1,1,1,a);add(ball(.085),mat(SK2),0,-1.39,0,1,1.3,.8,a);
+  if(!tee){const c=add(box(.17,.07,.03),SH(),k*.09,3.02,.21);c.rotation.z=k*.55}}
+ if(!tee&&!hz)for(const y of [2.2,2.42,2.64,2.86])add(ball(.018),mat('#555555'),0,y,(.36+(y-2)*.144)*.58+.008);
+ if(hz){add(cy(.535,.41,1.12,true,.3,6.2832-.6),BZ(),0,2.34,0,1,1,.63);add(cy(.19,.535,.2,true,.3,6.2832-.6),BZ(),0,3,0,1,1,.63);
+  for(const k of [-1,1]){const l=add(box(.09,.62,.025),BZ(),k*.12,2.7,.305);l.rotation.z=-k*.2}add(ball(.025),mat('#333333'),.07,2.2,.27)}
+ old.replaceWith(V.e);V.draw()}
+const R0=renderRes;renderRes=function(){R0();m3()};
 const TB=['Builder','Top 10','Compare','Week','Wardrobe gaps'];$('nav').innerHTML=TB.map((t,i)=>`<button onclick="show(${i})">${t}</button>`).join('');
 function show(i){document.querySelectorAll('.tab').forEach((e,j)=>e.classList.toggle('on',i==j));[...$('nav').children].forEach((b,j)=>b.classList.toggle('on',i==j));if(i==3&&!$('week').innerHTML)renderWeek()}
 $('occ').innerHTML=Object.keys(OCC).map(o=>`<option>${o}</option>`).join('');
