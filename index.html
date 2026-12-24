@@ -71,7 +71,7 @@ h:mk('h',[['ox','Oxford (Black)','#1a1a1a',10,'black',70,75],['de','Derby (Brown
 const NM={z:'Blazer',s:'Shirt',t:'Trousers',b:'Belt',h:'Shoes'};let SL=['s','t','b','h'];
 const H={white:[95,86,88,89,72],black:[72,66,74,86,88],gp:[82,80,84,74,70],teal:[90,80,85,86,82],dg:[80,86,62,68,86],roy:[88,82,76,91,86],red:[78,84,60,86,80],navy:[93,70,80,88,88],flo:[90,74,84,86,80],blue:[86,80,74,83,84],olive:[90,80,86,74,70],tee:[92,90,88,86,78],mar:[92,74,62,84,86],aqua:[76,84,74,86,70],pink:[78,84,70,92,82]};
 const Z={blk:[78,70,60,90,86],kg:[70,90,78,84,76],blu:[92,80,72,88,90],bas:[76,78,60,92,88],bdt:[76,76,58,90,86]};
-const OCC={'Lecture':6.5,'Faculty meeting':8,'Presentation':7.5,'Casual / campus':4.5,'Event / dinner':8.5};
+const OCC={'Lecture':6.5,'Faculty meeting':8,'Presentation':7.5,'Casual / campus':4.5,'Event / dinner':8.5,'Exam invigilator duty':7};const art=o=>/^[aeiou]/i.test(o)?'an ':'a ';
 const W0={harm:30,con:15,form:20,coord:20,clim:15},FN={harm:'Colour harmony',con:'Contrast',form:'Formality fit',coord:'Belt · shoe · trouser',clim:'Climate comfort'};
 let W={...W0},occ='Lecture',T=27,winter=false,preT=null,sel={z:'none',s:'white',t:'khaki',b:'brown',h:'de'},lock={},favs=[],C={A:null,B:null},cache={};
 const g=(sl,id)=>D[sl].find(x=>x.id==id)||(sl=='z'?D.z[0]:undefined),zs=()=>winter?D.z:[D.z[0]],pc=x=>x.pat=='stripe'?'pstripe':x.pat=='dot'?'pdot':x.pat?'pat':'',$=id=>document.getElementById(id),cl=v=>Math.max(0,Math.min(100,Math.round(v)));
@@ -95,7 +95,7 @@ function sc(o,shoeX){const s=g('s',o.s),t=g('t',o.t),b=g('b',o.b),h=shoeX||g('h'
  const coord=cl(match+pen),clim=cl(.6*sh+.4*(w*h.sm+(1-w)*h.wi)),f={harm,con,form,coord,clim};
  if(harm>=88)P.push('Shirt and trousers harmonise really well');if(harm<=68)N.push('Shirt–trouser pairing is weak ('+s.label+' with '+t.label+')');
  if(con>=85)P.push('Good tonal contrast between top and bottom');if(con<=60)N.push(d<.2?'Shirt and trousers are too close in tone — looks flat':'Contrast is too stark');
- if(Math.abs(av-tg)<=1)P.push('Formality fits a '+occ.toLowerCase()+' well');else if(av>tg)N.push('Dressier than a '+occ.toLowerCase()+' needs');else N.push('Too casual for a '+occ.toLowerCase()+' — dress it up (Oxford/Derby, black belt)');
+ if(Math.abs(av-tg)<=1)P.push('Formality fits '+art(occ)+occ.toLowerCase()+' well');else if(av>tg)N.push('Dressier than '+art(occ)+occ.toLowerCase()+' needs');else N.push('Too casual for '+art(occ)+occ.toLowerCase()+' — dress it up (Oxford/Derby, black belt)');
  if(match==100)P.push('Belt and shoes match exactly');else if(match==80)N.push('Belt and shoes are close but not identical');else N.push('Black/brown mix between belt and shoes is a visible mismatch');
  if(pt)N.push(pt);if(clim>=80)P.push(w>.6?'Light and breathable at '+T+'°C':w<.4?'Warm and well-suited to '+T+'°C':'Comfortable at '+T+'°C');if(clim<=55)N.push(w>.5?'Heavy for '+T+'°C (dark shirt or boots will feel hot)':'Too light for '+T+'°C — add a blazer/jacket or darker shoes');
  if(s.pat)P.push('Pattern shirt adds personality — keep belt and shoes simple');
