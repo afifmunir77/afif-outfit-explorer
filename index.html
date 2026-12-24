@@ -59,8 +59,7 @@ body.m nav button{flex:none;min-height:44px}body.m .btn{min-height:44px}body.m .
 <section class="tab" id="t1"><div class="card"><h3 id="topT"></h3><div id="top"></div></div></section>
 <section class="tab" id="t2"><div class="card"><h3>Compare two outfits</h3><div class="grid" id="cmp"></div></div></section>
 <section class="tab" id="t3"><div class="card"><div class="row" style="justify-content:space-between"><h3>Work week (Sun–Thu)</h3><button class="btn pri" onclick="renderWeek()">Regenerate</button></div><div class="mut" style="margin-bottom:8px">Unique shirts; trousers and shoes used at most twice. <label><input type="checkbox" id="wf" checked onchange="renderWeek()"> Pick outfits using Dhaka forecast highs (27–29°C). Scores use your temperature</label></div><div id="week"></div></div></section>
-<section class="tab" id="t4"><div class="card"><h3>Which new shoe adds the most?</h3><div class="mut" style="margin-bottom:8px">Counted as extra outfits scoring 85+ under your current settings.</div><div id="gap"></div></div>
-<div class="card"><h3>Shirt & trouser wish-list</h3><div class="mut">Powder Blue shirt (soft cool tone) · Stone/Cream shirt (warm neutral) · Dark Charcoal trousers (between black and grey) · Warm Tan/Camel trousers (contrast for cool shirts).</div></div></section>
+<section class="tab" id="t4"><div class=card><h3>Top 10 to add to your collection</h3><div class=mut style='margin-bottom:12px'>+N is the number of new outfits scoring 85 or more under your current settings. Best is the average of the item’s 20 strongest outfits. Colour harmony for new shirts and trousers is estimated from your closest owned colour.</div><div id=gap style='display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;align-items:start'></div></div></section>
 </main>
 <script>
 const mk=(sl,a)=>a.map(x=>{const o={id:x[0],label:x[1],hex:x[2],f:x[3]};if(sl=='h'){o.c=x[4];o.sm=x[5];o.wi=x[6]}else{o.pat=x[4];o.k=x[5]}if(sl=='b')o.c=x[0];return o});
@@ -126,8 +125,23 @@ function renderCmp(){const s=['A','B'].map(n=>C[n]?sc(C[n]).tot:-1);$('cmp').inn
 function renderWeekOld(){const pool=all().slice(0,80).sort(()=>Math.random()-.5),used=[],cnt={t:{},h:{}};
  for(const x of pool){if(used.length==5)break;if(used.some(u=>u.s==x.o.s)||(cnt.t[x.o.t]||0)>=2||(cnt.h[x.o.h]||0)>=2)continue;used.push(x.o);cnt.t[x.o.t]=(cnt.t[x.o.t]||0)+1;cnt.h[x.o.h]=(cnt.h[x.o.h]||0)+1}
  $('week').innerHTML=used.map((o,i)=>`<div class="li" onclick='loadO(${JSON.stringify(o)})'><b>${['Sun','Mon','Tue','Wed','Thu'][i]}</b>${mini(o)}<span>${lab(o)}</span><span class="sc">${sc(o).tot}</span></div>`).join('')}
-function renderGap(){const base=all().filter(x=>x.tot>=85&&x.o.z=='none').length,C0=[['Brown loafers','#7a4a28',7,'brown',85,65],['Black loafers','#1a1a1a',7,'black',85,65],['Tan loafers','#b98a55',6,'tan',88,60]];
- $('gap').innerHTML=C0.map(c=>{const h={id:'x',label:c[0],hex:c[1],f:c[2],c:c[3],sm:c[4],wi:c[5]};let n=0;for(const s of D.s)for(const t of D.t)for(const b of D.b)if(sc({s:s.id,t:t.id,b:b.id,h:'x'},h).tot>=85)n++;return`<div class="li"><i style="width:22px;height:22px;border-radius:50%;background:${c[1]}"></i><b>${c[0]}</b><span class="mut">${base} → ${base+n} outfits at 85+</span><span class="sc">+${n}</span></div>`}).join('')}
+const CS=[['Powder Blue','#b0c4de',7,'aqua'],['Cream','#f3ead3',7,'white'],['Light Grey','#cfd3d8',7,'white'],['Lavender','#b9a7d6',6,'pink'],['Mint Green','#b8e0c8',5,'aqua'],['Mustard','#c99a2e',4,'olive'],['Charcoal','#36393f',7,'dg'],['Forest Green','#2f5d46',6,'teal'],['Burgundy','#6d1f2f',7,'mar'],['Peach','#f4b89a',5,'pink'],['Rust','#a8502f',5,'red'],['Beige','#d8c7a6',6,'olive']];
+const CT=[['Charcoal','#3a3d44',9,'grey'],['Navy','#1f2a44',8,'black'],['Camel','#b58b5a',7,'khaki'],['Stone','#d9d0bc',6,'lgrey'],['Olive','#5f6238',6,'khaki'],['Cream','#ece3cc',6,'lgrey'],['Dark Khaki','#9a8760',6,'khaki'],['Steel Blue','#4a6282',6,'grey'],['Taupe','#8a7d70',7,'grey'],['Dark Brown','#55392a',7,'brown'],['Burgundy','#5e2430',5,'brown'],['Slate','#556270',7,'grey']];
+const CH=[['Brown Loafers','#7a4a28',7,'brown',85,65],['Black Loafers','#1a1a1a',7,'black',85,65],['Tan Loafers','#b98a55',6,'tan',88,60],['Coffee Loafers','#4a2c1a',7,'coffee',85,68],['Oxford (Brown)','#6b3f22',9,'brown',70,75],['Derby (Black)','#1a1a1a',8,'black',75,80],['Monk Strap (Brown)','#7a4a28',8,'brown',70,72],['Monk Strap (Black)','#1a1a1a',9,'black',70,72],['Chelsea Boot (Black)','#1a1a1a',7,'black',40,92],['Chukka (Tan)','#b98a55',5,'tan',55,80],['Boat Shoes (Brown)','#8b5a33',3,'brown',90,50]];
+const CB=[['Black Dress','#0d0d0d',10,'black'],['Dark Chocolate','#3b2314',8,'coffee'],['Mahogany','#6a2e1f',8,'brown'],['Chestnut','#954f2c',7,'brown'],['Cognac','#a85d2a',6,'brown'],['Walnut','#5c3d24',7,'coffee'],['Oxblood','#4f1a1c',7,'brown'],['Tan','#b98a55',5,'tan'],['Navy','#1f2a44',6,'navy'],['Grey Suede','#6b7280',5,'grey'],['Olive Canvas','#5f6238',3,'olive']];
+function rate(k,c){const it={id:'new',label:c[0],hex:c[1],f:c[2]},zl=winter?D.z.slice(1):[D.z[0]],v=[];
+ if(k=='s')H.new=H[c[3]];
+ if(k=='t'){const j=D.t.findIndex(x=>x.id==c[3]);for(const r of [...Object.values(H),...Object.values(Z)])r.push(r[j])}
+ if(k=='b')it.c=c[3];if(k=='h'){it.c=c[3];it.sm=c[4];it.wi=c[5]}
+ if(k!='h')D[k].push(it);
+ const L2=n=>n==k?['new']:D[n].map(x=>x.id);
+ for(const z of zl)for(const s of L2('s'))for(const t of L2('t'))for(const b of L2('b'))for(const h of L2('h'))v.push(sc({z:z.id,s,t,b,h},k=='h'?it:null).tot);
+ if(k!='h')D[k].pop();
+ if(k=='s')delete H.new;
+ if(k=='t')for(const r of [...Object.values(H),...Object.values(Z)])r.pop();
+ v.sort((a,b)=>b-a);const top=v.slice(0,20);
+ return {label:c[0],hex:c[1],n:v.filter(x=>x>=85).length,av:Math.round(top.reduce((a,b)=>a+b,0)/top.length)}}
+function renderGap(){$('gap').innerHTML=[['Shirts','s',CS],['Trousers','t',CT],['Shoes','h',CH],['Belts','b',CB]].map(([title,k,list])=>`<div><h3>${title}</h3>${list.map(c=>rate(k,c)).sort((a,b)=>b.n-a.n||b.av-a.av).slice(0,10).map((r,i)=>`<div class=li style='cursor:default;gap:8px;padding:8px'><b>${i+1}</b><i style='width:20px;height:20px;flex:none;border-radius:50%;border:1px solid #0003;background:${r.hex}'></i><span>${r.label}<br><span class=mut>best ${r.av}</span></span><span class=sc style='font-size:16px'>+${r.n}</span></div>`).join('')}</div>`).join('')}
 function renderW(){$('wts').innerHTML=Object.keys(W).map(k=>`<div class="ctl"><span>${FN[k]}</span><input type="range" min="0" max="50" value="${W[k]}" oninput="W['${k}']=+this.value;this.nextElementSibling.textContent=this.value;rr()"><b>${W[k]}</b></div>`).join('')}
 function rr(){renderRes();renderTop();renderGap();renderCmp();paintWeek()}
 function pk(k,id){sel[k]=id;renderPick();rr()}function lk(k){lock[k]=!lock[k];renderPick();renderTop()}
