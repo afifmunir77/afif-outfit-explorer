@@ -182,7 +182,7 @@ function m3(){const old=document.querySelector('#res svg.mq');if(!old||!window.T
  if(hz){add(cy(.535,.41,1.12,true,.3,6.2832-.6),BZ(),0,2.34,0,1,1,.63);add(cy(.19,.535,.2,true,.3,6.2832-.6),BZ(),0,3,0,1,1,.63);
   for(const k of [-1,1]){const l=add(box(.09,.62,.025),BZ(),k*.12,2.7,.305);l.rotation.z=-k*.2}add(ball(.025),mat('#333333'),.07,2.2,.27)}
  old.replaceWith(V.e);V.draw()}
-const R0=renderRes;renderRes=function(){R0();m3()};
+const R0=renderRes;let d3=false;function to3(){d3=!d3;renderRes()}renderRes=function(){R0();const v=document.querySelector('#res svg.mq');if(!v||!window.THREE)return;v.insertAdjacentHTML('beforebegin',`<div class=row style='justify-content:center;margin-top:8px'><button class='btn ${d3?'':'pri'}' onclick='d3&&to3()'>2D</button><button class='btn ${d3?'pri':''}' onclick='d3||to3()'>3D</button></div>`);if(d3)m3()};
 const TB=['Builder','Top 10','Compare','Week','Wardrobe gaps'];$('nav').innerHTML=TB.map((t,i)=>`<button onclick="show(${i})">${t}</button>`).join('');
 function show(i){document.querySelectorAll('.tab').forEach((e,j)=>e.classList.toggle('on',i==j));[...$('nav').children].forEach((b,j)=>b.classList.toggle('on',i==j));if(i==3&&!$('week').innerHTML)renderWeek()}
 $('occ').innerHTML=Object.keys(OCC).map(o=>`<option>${o}</option>`).join('');
