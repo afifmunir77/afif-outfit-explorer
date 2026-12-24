@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Afif’s Outfit Explorer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1a2744;--gold:#c9a84c;--bg:#faf8f4;--card:#fff;--ink:#2d3142;--mut:#6b708a;--line:#e6e1d6;--good:#2f8f5b;--bad:#c2410c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12161f;--card:#1b2130;--ink:#e8e6df;--mut:#9aa0b8;--line:#2c3448;--good:#4cc98a;--bad:#ff8a4c;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#12161f;--card:#1b2130;--ink:#e8e6df;--mut:#9aa0b8;--line:#2c3448;--good:#4cc98a;--bad:#ff8a4c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px 'DM Sans',sans-serif;min-height:100vh}
+header{background:#1a2744;color:#fff;text-align:center;padding:30px 16px 22px}
+header small{color:var(--gold);letter-spacing:3px;font-size:11px;text-transform:uppercase}
+h1{font:700 clamp(26px,5vw,40px) 'Playfair Display',serif;margin-top:6px}h1 span{color:var(--gold)}
+h3{font:600 17px 'Playfair Display',serif;margin-bottom:10px}
+nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:18px 10px 0}
+nav button,.btn{font:500 13px 'DM Sans',sans-serif;padding:9px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+nav button.on,.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}.btn:hover,nav button:hover{border-color:var(--gold)}
+main{max-width:1100px;margin:0 auto;padding:18px 14px 50px}.tab{display:none}.tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.slot{margin-bottom:14px}.slot h4{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.lock{cursor:pointer;border:0;background:none;font-size:15px;opacity:.45}.lock.on{opacity:1}
+.chip{display:flex;align-items:center;gap:7px;padding:5px 11px 5px 5px;border:1.5px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);cursor:pointer;font:12px 'DM Sans'}
+.chip.sel{border-color:var(--gold);box-shadow:0 0 0 2px #c9a84c55}.chip i{width:22px;height:22px;border-radius:50%;border:1px solid #0003;display:block}
+.pat{background-image:repeating-linear-gradient(45deg,#0003 0 4px,transparent 4px 8px)}
+.pstripe{background-image:repeating-linear-gradient(90deg,#a9aeb8 0 1px,transparent 1px 4px)}
+.pdot{background-image:radial-gradient(circle,#fff 0 1px,transparent 1.5px);background-size:5px 5px}
+.ctl{display:flex;align-items:center;gap:8px;font-size:12px;margin:5px 0}.ctl span{width:92px;color:var(--mut)}.ctl input{flex:1;accent-color:#c9a84c}.ctl b{width:28px;text-align:right}
+select{font:13px 'DM Sans';padding:7px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.fig{display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px auto}.fig div{border:1.5px solid #0002}
+.f-s{width:104px;height:62px;border-radius:12px 12px 4px 4px}.f-b{width:84px;height:8px;border-radius:3px}.f-t{width:78px;height:74px;border-radius:2px 2px 6px 6px}.f-h{width:96px;height:20px;border-radius:12px 22px 4px 4px}
+.ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--gold) var(--p),var(--line) 0)}
+.ring div{width:78px;height:78px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;font:700 26px 'Playfair Display';line-height:1}.ring small{display:block;font:10px 'DM Sans';color:var(--mut)}
+.bar{display:flex;align-items:center;gap:8px;font-size:12px;margin:4px 0}.bar span{width:96px;color:var(--mut)}.bar u{flex:1;height:7px;background:var(--line);border-radius:9px;overflow:hidden;text-decoration:none}.bar u i{display:block;height:100%;background:var(--gold)}.bar b{width:26px;text-align:right}
+ul.pc{list-style:none;padding:0;font-size:13.5px}ul.pc li{padding:4px 0 4px 22px;position:relative}ul.pc.p li:before{content:'✓';color:var(--good);position:absolute;left:2px}ul.pc.c li:before{content:'✗';color:var(--bad);position:absolute;left:2px}
+.sw{font-size:13px;padding:6px 10px;margin:4px 0;border-radius:9px;background:var(--bg);border:1px dashed var(--line);cursor:pointer;display:block;width:100%;text-align:left;color:var(--ink)}
+.li{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;font-size:13px}.li:hover{border-color:var(--gold)}.li .sc{margin-left:auto;font:700 20px 'Playfair Display';color:var(--gold)}
+.mini{display:flex;gap:3px}.mini i{width:18px;height:18px;border-radius:5px;border:1px solid #0003}
+.win{color:var(--good);font-weight:500}.mut{color:var(--mut);font-size:12.5px}
+.mq{display:block;width:150px;margin:8px auto}
+body.m main{max-width:480px;padding:14px 12px 100px}body.m .grid{grid-template-columns:1fr}body.m header{padding:16px 12px 12px}
+body.m nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}
+body.m nav button{flex:none;min-height:44px}body.m .btn{min-height:44px}body.m .chip{padding:9px 14px 9px 8px;font-size:14px}body.m .li{padding:12px;flex-wrap:wrap}body.m .ctl span{width:74px}body.m .mq{width:170px}body.m input[type=range]{height:28px}
+</style></head><body>
+<header><small>Ready today. Growing tomorrow.</small><h1>Afif’s <span>Outfit Explorer</span></h1><button class="btn" id="mv" onclick="toggleM()" style="margin-top:12px">📱 Mobile view</button></header>
+<nav id="nav"></nav>
+<main>
+<section class="tab on" id="t0">
+ <div class="grid"><div>
+  <div class="card" id="pick"></div>
+  <div class="card"><h3>Tweak the scoring</h3>
+   <div class="row"><select id="occ" onchange="setOcc(this.value)"></select><button class="btn" id="seas" onclick="toggleWinter()">❄ Winter: off</button><button class="btn" onclick="resetW()">Reset weights</button></div><div class="ctl" style="margin-top:10px"><span>Temperature</span><input type="range" id="tr" min="8" max="40" step="0.5" value="27" oninput="setT(this.value)"><input type="number" id="tn" min="5" max="45" step="0.5" value="27" style="width:64px;padding:6px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)" oninput="setT(this.value)"><b>°C</b></div><div class="row"><button class="btn" onclick="setT(16)">Cool 16°</button><button class="btn" onclick="setT(22)">Mild 22°</button><button class="btn" onclick="setT(27)">Today 27°</button><button class="btn" onclick="setT(34)">Hot 34°</button></div><div class="mut" id="tnote" style="margin-top:6px"></div>
+   <div id="wts" style="margin-top:8px"></div></div>
+ </div><div>
+  <div class="card"><div class="row" style="margin-bottom:6px"><button class="btn pri" onclick="shuffle()">🎲 Shuffle</button><button class="btn" onclick="best()">✨ Best for the rest</button><button class="btn" onclick="fav()">♥ Save</button><button class="btn" onclick="setC('A')">Set A</button><button class="btn" onclick="setC('B')">Set B</button></div>
+   <div class="mut">Lock 🔒 any item, then shuffle or auto-complete the rest.</div><div id="res"></div></div>
+  <div class="card"><h3>Favourites</h3><div id="favs"><span class="mut">Nothing saved yet (kept for this session).</span></div></div>
+ </div></div>
+</section>
+<section class="tab" id="t1"><div class="card"><h3 id="topT"></h3><div id="top"></div></div></section>
+<section class="tab" id="t2"><div class="card"><h3>Compare two outfits</h3><div class="grid" id="cmp"></div></div></section>
+<section class="tab" id="t3"><div class="card"><div class="row" style="justify-content:space-between"><h3>Work week (Sun–Thu)</h3><button class="btn pri" onclick="renderWeek()">Regenerate</button></div><div class="mut" style="margin-bottom:8px">Unique shirts; trousers and shoes used at most twice. <label><input type="checkbox" id="wf" checked onchange="renderWeek()"> Use Dhaka forecast highs (27–29°C), otherwise your temperature</label></div><div id="week"></div></div></section>
+<section class="tab" id="t4"><div class="card"><h3>Which new shoe adds the most?</h3><div class="mut" style="margin-bottom:8px">Counted as extra outfits scoring 85+ under your current settings.</div><div id="gap"></div></div>
+<div class="card"><h3>Shirt & trouser wish-list</h3><div class="mut">Powder Blue shirt (soft cool tone) · Stone/Cream shirt (warm neutral) · Dark Charcoal trousers (between black and grey) · Warm Tan/Camel trousers (contrast for cool shirts).</div></div></section>
+</main>
+<script>
+const mk=(sl,a)=>a.map(x=>{const o={id:x[0],label:x[1],hex:x[2],f:x[3]};if(sl=='h'){o.c=x[4];o.sm=x[5];o.wi=x[6]}else{o.pat=x[4];o.k=x[5]}if(sl=='b')o.c=x[0];return o});
+const D={s:mk('s',[['white','White','#ffffff',8],['black','Black','#1a1a1a',7],['gp','Green Pattern','#1a4a2e',4,1],['teal','Teal Blue','#2a7d8c',6],['dg','Dark Grey','#555b6e',7],['roy','Royal Blue','#2952a3',6],['red','Red','#b01c2e',5],['navy','Navy Blue','#1a2744',8],['flo','White Floral','#f7f5f0',3,1],['blue','Blue','#2e62b5',6],['olive','Light Olive','#a3a86b',6],['mar','Dark Maroon','#501000',7],['aqua','Light Aqua','#8ef7fb',4],['pink','Carnation Pink','#ffa6c9',5],['tee','White T-shirt (half sleeve)','#ffffff',3]]),
+t:mk('t',[['khaki','Khaki','#c4b49a',6],['black','Black','#1a1a1a',9],['brown','Brown','#a0784a',6],['grey','Grey','#6b7280',8],['lgrey','Light Grey','#d1d5db',7]]),
+b:mk('b',[['brown','Brown','#8b5a33',7],['coffee','Coffee','#4a2c1a',7],['black','Black','#1a1a1a',9]]),
+z:mk('z',[['none','No blazer','#00000000',0],['blk','Black','#1a1a1a',9,0,1],['kg','Khaki / Golden','#b89b5e',7],['blu','Blue','#2e62b5',8],['bas','Black / Ash Stripe','#1a1a1a',9,'stripe',1],['bdt','Black Dot','#1a1a1a',8,'dot',1]]),
+h:mk('h',[['ox','Oxford (Black)','#1a1a1a',10,'black',70,75],['de','Derby (Brown)','#7a4a28',8,'brown',75,80],['ch','Chukka (Brown)','#8b5a33',5,'brown',50,85],['ce','Chelsea Boot (Coffee)','#4a2c1a',6,'coffee',40,92],['spb','Slip-on (Brown)','#7a4a28',4,'brown',90,55],['spk','Slip-on (Black)','#1a1a1a',4,'black',90,55]])};
+const NM={z:'Blazer',s:'Shirt',t:'Trousers',b:'Belt',h:'Shoes'};let SL=['s','t','b','h'];
+const H={white:[95,86,88,89,72],black:[72,66,74,86,88],gp:[82,80,84,74,70],teal:[90,80,85,86,82],dg:[80,86,62,68,86],roy:[88,82,76,91,86],red:[78,84,60,86,80],navy:[93,70,80,88,88],flo:[90,74,84,86,80],blue:[86,80,74,83,84],olive:[90,80,86,74,70],tee:[92,90,88,86,78],mar:[92,74,62,84,86],aqua:[76,84,74,86,70],pink:[78,84,70,92,82]};
+const Z={blk:[78,70,60,90,86],kg:[70,90,78,84,76],blu:[92,80,72,88,90],bas:[76,78,60,92,88],bdt:[76,76,58,90,86]};
+const OCC={'Lecture':6.5,'Faculty meeting':8,'Presentation':7.5,'Casual / campus':4.5,'Event / dinner':8.5};
+const W0={harm:30,con:15,form:20,coord:20,clim:15},FN={harm:'Colour harmony',con:'Contrast',form:'Formality fit',coord:'Belt · shoe · trouser',clim:'Climate comfort'};
+let W={...W0},occ='Lecture',T=27,winter=false,preT=null,sel={z:'none',s:'white',t:'khaki',b:'brown',h:'de'},lock={},favs=[],C={A:null,B:null},cache={};
+const g=(sl,id)=>D[sl].find(x=>x.id==id)||(sl=='z'?D.z[0]:undefined),zs=()=>winter?D.z:[D.z[0]],pc=x=>x.pat=='stripe'?'pstripe':x.pat=='dot'?'pdot':x.pat?'pat':'',$=id=>document.getElementById(id),cl=v=>Math.max(0,Math.min(100,Math.round(v)));
+const L=h=>(.299*parseInt(h.substr(1,2),16)+.587*parseInt(h.substr(3,2),16)+.114*parseInt(h.substr(5,2),16))/255;
+function sc(o,shoeX){const s=g('s',o.s),t=g('t',o.t),b=g('b',o.b),h=shoeX||g('h',o.h),z=g('z',winter?o.z||'none':'none'),hz=z.id!='none',ti=D.t.findIndex(x=>x.id==o.t),P=[],N=[];
+ let harm=H[o.s][ti];
+ if(hz){harm=cl(.65*harm+.35*Z[z.id][ti]);if(z.pat&&s.pat){harm=cl(harm-12);N.push('Patterned blazer over a patterned shirt is too busy')}}
+ const d=Math.abs(L(s.hex)-L(t.hex));let con=cl(100-Math.abs(d-.35)*200);
+ if(hz){const ds=Math.abs(L(z.hex)-L(s.hex));con=cl((con+(ds<.25?cl(40+ds*240):100))/2);if(ds<.2)N.push('Blazer and shirt are too close in tone — the shirt disappears')}
+ const tg=OCC[occ],av=(s.f+t.f+b.f+h.f+(hz?z.f:0))/(hz?5:4),form=cl(100-Math.abs(av-tg)*18);
+ const fam=c=>c=='black'?'k':'n',match=b.c==h.c?100:fam(b.c)==fam(h.c)?80:25;let pen=0,pt='';
+ if(h.c=='black'&&o.t=='brown'){pen=-22;pt='Black shoes with brown trousers clash'}else if(h.c=='black'&&o.t=='khaki'){pen=-10;pt='Black shoes look harsh against khaki'}else if(h.c!='black'&&o.t=='black'){pen=-15;pt='Brown shoes on black trousers is a risky mix'}else if(h.c=='coffee'&&o.t=='lgrey'){pen=-6;pt='Very dark coffee boots on light grey is stark'}
+ if(hz){if(z.pat&&!s.pat)P.push('Patterned blazer is the statement piece — keep the rest simple');
+  if(z.k&&o.t=='black')N.push('Black blazer with black trousers reads very dark — keep the shirt light');
+  if(z.k&&h.c!='black'){pen-=6;N.push('Brown shoes with a black blazer — black shoes look sharper')}
+  if(z.id=='kg'&&h.c!='black')P.push('Warm golden blazer pairs naturally with brown leather')}
+ const w=Math.max(0,Math.min(1,(T-12)/20));
+ if(hz){if(w<.5)P.push('Blazer adds warmth at '+T+'°C');if(w>.6)N.push('Blazer will feel hot at '+T+'°C')}
+ if(s.id=='tee'){if(hz)P.push('White tee under a blazer is a clean smart-casual layer');else if(w<.4)N.push('Half-sleeve tee alone is too light for '+T+'°C — add a blazer');else if(w>.6)P.push('Half sleeves stay cool at '+T+'°C')}
+ let sh=w*(45+L(s.hex)*55)+(1-w)*(90-L(s.hex)*35);if(hz)sh+=15*(1-w)-25*w;if(s.id=='tee'&&!hz)sh-=25*(1-w);
+ const coord=cl(match+pen),clim=cl(.6*sh+.4*(w*h.sm+(1-w)*h.wi)),f={harm,con,form,coord,clim};
+ if(harm>=88)P.push('Shirt and trousers harmonise really well');if(harm<=68)N.push('Shirt–trouser pairing is weak ('+s.label+' with '+t.label+')');
+ if(con>=85)P.push('Good tonal contrast between top and bottom');if(con<=60)N.push(d<.2?'Shirt and trousers are too close in tone — looks flat':'Contrast is too stark');
+ if(Math.abs(av-tg)<=1)P.push('Formality fits a '+occ.toLowerCase()+' well');else if(av>tg)N.push('Dressier than a '+occ.toLowerCase()+' needs');else N.push('Too casual for a '+occ.toLowerCase()+' — dress it up (Oxford/Derby, black belt)');
+ if(match==100)P.push('Belt and shoes match exactly');else if(match==80)N.push('Belt and shoes are close but not identical');else N.push('Black/brown mix between belt and shoes is a visible mismatch');
+ if(pt)N.push(pt);if(clim>=80)P.push(w>.6?'Light and breathable at '+T+'°C':w<.4?'Warm and well-suited to '+T+'°C':'Comfortable at '+T+'°C');if(clim<=55)N.push(w>.5?'Heavy for '+T+'°C (dark shirt or boots will feel hot)':'Too light for '+T+'°C — add a blazer/jacket or darker shoes');
+ if(s.pat)P.push('Pattern shirt adds personality — keep belt and shoes simple');
+ const tot=cl(Object.keys(f).reduce((a,k)=>a+f[k]*W[k],0)/(Object.values(W).reduce((a,b)=>a+b,0)||1));return{f,tot,P,N}}
+const key=()=>JSON.stringify([occ,T,winter,W]);
+function all(){const k=key();if(cache.k==k)return cache.a;const a=[];for(const z of zs())for(const s of D.s)for(const t of D.t)for(const b of D.b)for(const h of D.h){const o={z:z.id,s:s.id,t:t.id,b:b.id,h:h.id};a.push({o,tot:sc(o).tot})}a.sort((x,y)=>y.tot-x.tot);cache={k,a};return a}
+const ok=o=>SL.every(k=>!lock[k]||o[k]==sel[k]);
+const rating=n=>n>=90?'Excellent':n>=80?'Great':n>=70?'Good':n>=60?'Okay':'Needs work';
+function fig(o){const s=g('s',o.s),t=g('t',o.t),b=g('b',o.b),h=g('h',o.h);return `<div class="fig"><div class="f-s ${s.pat?'pat':''}" style="background-color:${s.hex}"></div><div class="f-b" style="background:${b.hex}"></div><div class="f-t" style="background:${t.hex}"></div><div class="f-h" style="background:${h.hex}"></div></div>`}
+function blz(z,s,pid,K,dk){if(z.id=='none')return'';const bp='M62 68 Q100 54 138 68 L160 84 L164 200 L146 202 L137 124 L134 214 L66 214 L63 124 L54 202 L36 200 L40 84Z',ov=d=>z.pat?`<path d="${d}" fill="url(#zp${z.pat})"/>`:'',V='M85 63 L115 63 L100 158Z',tee=s.id=='tee',
+ lap=d=>`<path d="${d}" fill="${z.hex}" ${K}/>${ov(d)}`;
+ return `<path d="${bp}" fill="${z.hex}" ${K}/>${ov(bp)}<path d="${V}" fill="${s.hex}" ${K}/>${s.pat?`<path d="${V}" fill="url(#${pid})"/>`:''}${tee?`<path d="M90 63 Q100 76 110 63" fill="none" stroke="${dk}" stroke-width="2"/>`:`<path d="M89 62 L100 80 L93 84 L85 66Z" fill="${s.hex}" ${K}/><path d="M111 62 L100 80 L107 84 L115 66Z" fill="${s.hex}" ${K}/>`}${lap('M78 70 L85 63 L100 158 L90 146 L80 110Z')}${lap('M122 70 L115 63 L100 158 L110 146 L120 110Z')}<circle cx="100" cy="172" r="2" fill="rgba(0,0,0,.45)"/><line x1="70" y1="192" x2="86" y2="192" stroke="${dk}" stroke-width="1.4"/><line x1="114" y1="192" x2="130" y2="192" stroke="${dk}" stroke-width="1.4"/>`}
+function fig(o){const s=g('s',o.s),t=g('t',o.t),b=g('b',o.b),h=g('h',o.h),z=g('z',winter?o.z:'none'),tee=s.id=='tee',M='#ddd6c8',K='stroke="rgba(0,0,0,.35)" stroke-width="1"',boot=h.id=='ch'||h.id=='ce',pc=s.id=='flo'?'#c9a84c':'rgba(255,255,255,.22)',pid='pp'+s.id,sp=tee?'M62 68 Q100 54 138 68 L160 84 L161 124 L137 124 L134 192 L66 192 L63 124 L39 124 L40 84Z':'M62 68 Q100 54 138 68 L160 84 L164 198 L146 200 L137 124 L134 192 L66 192 L63 124 L54 200 L36 198 L40 84Z',dk='rgba(0,0,0,.25)',bz=blz(z,s,pid,K,dk);
+return `<svg class="mq" viewBox="0 0 200 350" role="img" aria-label="Outfit preview"><defs><pattern id="${pid}" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.6" fill="${pc}"/><circle cx="7" cy="7" r="1.1" fill="${pc}"/></pattern><pattern id="zpstripe" width="5" height="10" patternUnits="userSpaceOnUse"><rect width="1" height="10" fill="#a9aeb8"/></pattern><pattern id="zpdot" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.1" fill="#fff"/></pattern></defs><ellipse cx="100" cy="340" rx="64" ry="6" fill="rgba(0,0,0,.14)"/><rect x="92" y="46" width="16" height="22" rx="6" fill="${M}" ${K}/><ellipse cx="100" cy="28" rx="17" ry="22" fill="${M}" ${K}/><ellipse cx="45" cy="208" rx="8" ry="12" fill="${M}" ${K}/><ellipse cx="155" cy="208" rx="8" ry="12" fill="${M}" ${K}/>${tee?`<path d="M39 122 L63 122 L54 200 L36 198Z" fill="${M}" ${K}/><path d="M161 122 L137 122 L146 200 L164 198Z" fill="${M}" ${K}/>`:''}<path d="${sp}" fill="${s.hex}" ${K}/>${s.pat?`<path d="${sp}" fill="url(#${pid})"/>`:''}${tee?'':`<line x1="36" y1="189" x2="54" y2="191" stroke="${dk}" stroke-width="1.6"/><line x1="146" y1="191" x2="164" y2="189" stroke="${dk}" stroke-width="1.6"/>`}${tee?`<path d="M90 62 Q100 76 110 62" fill="none" stroke="${dk}" stroke-width="2"/>`:`<path d="M87 60 L100 80 L90 86 L82 66Z" fill="${s.hex}" ${K}/><path d="M113 60 L100 80 L110 86 L118 66Z" fill="${s.hex}" ${K}/><line x1="100" y1="80" x2="100" y2="188" stroke="${dk}"/>${[98,122,146,170].map(y=>`<circle cx="100" cy="${y}" r="1.8" fill="rgba(0,0,0,.4)"/>`).join('')}<rect x="108" y="100" width="15" height="17" rx="2" fill="none" stroke="${dk}"/>`}<path d="M66 190 H134 L141 302 H108 L100 236 L92 302 H59Z" fill="${t.hex}" ${K}/><line x1="77" y1="200" x2="75" y2="302" stroke="rgba(0,0,0,.18)"/><line x1="123" y1="200" x2="125" y2="302" stroke="rgba(0,0,0,.18)"/><line x1="100" y1="196" x2="100" y2="236" stroke="rgba(0,0,0,.18)"/><rect x="65" y="186" width="70" height="10" fill="${b.hex}" ${K}/><rect x="94" y="185" width="12" height="12" rx="1.5" fill="none" stroke="#c9a84c" stroke-width="2.2"/>${bz}${boot?`<rect x="60" y="286" width="33" height="30" rx="4" fill="${h.hex}" ${K}/><rect x="107" y="286" width="33" height="30" rx="4" fill="${h.hex}" ${K}/>`:''}<path d="M59 300 H92 V322 Q92 335 70 335 Q47 335 46 327 Q46 318 59 314Z" fill="${h.hex}" ${K}/><path d="M141 300 H108 V322 Q108 335 130 335 Q153 335 154 327 Q154 318 141 314Z" fill="${h.hex}" ${K}/><path d="M47 330 Q70 339 92 333" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="2"/><path d="M153 330 Q130 339 108 333" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="2"/></svg>`}
+const SK=o=>SL.filter(k=>k!='z'||g('z',o.z).id!='none');
+const mini=o=>`<div class="mini">${SK(o).map(k=>`<i style="background:${g(k,o[k]).hex}" title="${g(k,o[k]).label}"></i>`).join('')}</div>`;
+const lab=o=>SK(o).map(k=>g(k,o[k]).label).join(' · ');
+const bars=f=>Object.keys(f).map(k=>`<div class="bar"><span>${FN[k]}</span><u><i style="width:${f[k]}%"></i></u><b>${f[k]}</b></div>`).join('');
+function renderPick(){$('pick').innerHTML=SL.map(k=>`<div class="slot"><h4>${NM[k]}${k=='h'?'':''}<button class="lock ${lock[k]?'on':''}" onclick="lk('${k}')" title="Lock">${lock[k]?'🔒':'🔓'}</button></h4><div class="row">${D[k].map(x=>`<button class="chip ${sel[k]==x.id?'sel':''}" onclick="pk('${k}','${x.id}')"><i class="${pc(x)}" style="background-color:${x.hex}"></i>${x.label}</button>`).join('')}</div></div>`).join('')}
+function renderRes(){const r=sc(sel),a=all(),rank=a.findIndex(x=>SL.every(k=>x.o[k]==sel[k]))+1;
+ const swaps=SL.map(k=>{let bs=null;for(const x of D[k]){if(x.id==sel[k])continue;const v=sc({...sel,[k]:x.id}).tot;if(!bs||v>bs.v)bs={x,v}}return bs.v-r.tot>=2?`<button class="sw" onclick="pk('${k}','${bs.x.id}')">Swap ${NM[k].toLowerCase()} → <b>${bs.x.label}</b> <span class="win">+${bs.v-r.tot}</span></button>`:''}).join('');
+ $('res').innerHTML=fig(sel)+`<div class="row" style="gap:16px;margin:10px 0"><div class="ring" style="--p:${r.tot}%"><div>${r.tot}<small>/ 100</small></div></div><div><h3 style="margin:0">${rating(r.tot)}</h3><div class="mut">Rank ${rank} of ${a.length} for ${occ.toLowerCase()} at ${T}°C</div></div></div>${bars(r.f)}
+ <h3 style="margin-top:12px">Pros</h3><ul class="pc p">${r.P.map(x=>`<li>${x}</li>`).join('')||'<li>—</li>'}</ul><h3>Cons</h3><ul class="pc c">${r.N.map(x=>`<li>${x}</li>`).join('')||'<li>None found</li>'}</ul>${swaps?'<h3>Quick fixes</h3>'+swaps:''}`;
+ $('favs').innerHTML=favs.length?favs.map((o,i)=>`<div class="li" onclick="load(${i})">${mini(o)}<span class="mut">${lab(o)}</span><span class="sc">${sc(o).tot}</span></div>`).join(''):'<span class="mut">Nothing saved yet (kept for this session).</span>'}
+function renderTop(){const lk=SL.some(k=>lock[k]);$('topT').textContent='Top 5 for '+occ.toLowerCase()+(lk?' (with your locks)':'');$('top').innerHTML=all().filter(x=>ok(x.o)).slice(0,5).map((x,i)=>`<div class="li" onclick='loadO(${JSON.stringify(x.o)})'><b>#${i+1}</b>${mini(x.o)}<span>${lab(x.o)}</span><span class="sc">${x.tot}</span></div>`).join('')}
+function renderCmp(){const s=['A','B'].map(n=>C[n]?sc(C[n]).tot:-1);$('cmp').innerHTML=['A','B'].map((n,i)=>`<div class="card" style="margin:0"><h3>Outfit ${n} ${s[i]>=0&&s[i]>s[1-i]?'<span class="win">★ Winner</span>':''}</h3>${C[n]?fig(C[n])+`<div class="mut">${lab(C[n])}</div><h3 style="margin-top:8px">${s[i]} / 100</h3>`+bars(sc(C[n]).f)+`<ul class="pc c">${sc(C[n]).N.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<div class="mut">Press “Set '+n+'” on the Builder tab.</div>'}</div>`).join('')}
+function renderWeekOld(){const pool=all().slice(0,80).sort(()=>Math.random()-.5),used=[],cnt={t:{},h:{}};
+ for(const x of pool){if(used.length==5)break;if(used.some(u=>u.s==x.o.s)||(cnt.t[x.o.t]||0)>=2||(cnt.h[x.o.h]||0)>=2)continue;used.push(x.o);cnt.t[x.o.t]=(cnt.t[x.o.t]||0)+1;cnt.h[x.o.h]=(cnt.h[x.o.h]||0)+1}
+ $('week').innerHTML=used.map((o,i)=>`<div class="li" onclick='loadO(${JSON.stringify(o)})'><b>${['Sun','Mon','Tue','Wed','Thu'][i]}</b>${mini(o)}<span>${lab(o)}</span><span class="sc">${sc(o).tot}</span></div>`).join('')}
+function renderGap(){const base=all().filter(x=>x.tot>=85&&x.o.z=='none').length,C0=[['Brown loafers','#7a4a28',7,'brown',85,65],['Black loafers','#1a1a1a',7,'black',85,65],['Tan loafers','#b98a55',6,'tan',88,60]];
+ $('gap').innerHTML=C0.map(c=>{const h={id:'x',label:c[0],hex:c[1],f:c[2],c:c[3],sm:c[4],wi:c[5]};let n=0;for(const s of D.s)for(const t of D.t)for(const b of D.b)if(sc({s:s.id,t:t.id,b:b.id,h:'x'},h).tot>=85)n++;return`<div class="li"><i style="width:22px;height:22px;border-radius:50%;background:${c[1]}"></i><b>${c[0]}</b><span class="mut">${base} → ${base+n} outfits at 85+</span><span class="sc">+${n}</span></div>`}).join('')}
+function renderW(){$('wts').innerHTML=Object.keys(W).map(k=>`<div class="ctl"><span>${FN[k]}</span><input type="range" min="0" max="50" value="${W[k]}" oninput="W['${k}']=+this.value;this.nextElementSibling.textContent=this.value;rr()"><b>${W[k]}</b></div>`).join('')}
+function rr(){renderRes();renderTop();renderGap();renderCmp()}
+function pk(k,id){sel[k]=id;renderPick();rr()}function lk(k){lock[k]=!lock[k];renderPick();renderTop()}
+function toggleWinter(){winter=!winter;SL=winter?['z','s','t','b','h']:['s','t','b','h'];const b=$('seas');b.textContent=winter?'❄ Winter: on':'❄ Winter: off';b.classList.toggle('pri',winter);
+ if(!winter){sel.z='none';lock.z=false}renderPick();
+ if(winter&&T>20){preT=T;setT(16)}else if(!winter&&preT!=null&&T==16){const p=preT;preT=null;setT(p)}else{preT=null;rr()}}
+function setOcc(v){occ=v;rr()}function toggleM(){const on=document.body.classList.toggle('m');$('mv').textContent=on?'🖥 Desktop view':'📱 Mobile view'}function setT(v){v=parseFloat(v);if(isNaN(v))return;T=Math.max(5,Math.min(45,v));$('tr').value=T;if(document.activeElement!=$('tn'))$('tn').value=T;$('tnote').textContent='Dhaka now: 22°C · today 18–29°C · this week’s highs 27–29°C. Scoring at '+T+'°C — '+(T<14?'cold: layers, darker shirts and boots score well':T<20?'cool: darker shirts and closed shoes are comfortable':T<26?'mild: most things work':T<31?'warm: light shirts and slip-ons gain':'hot: light shirts and slip-ons win')+'.';rr()}
+const FC=[['Sun',29.4],['Mon',28.7],['Tue',27.9],['Wed',27.2],['Thu',26.9]];
+function renderWeek(){const T0=T,f=$('wf').checked,used=[],cnt={t:{},h:{}},out=[];for(const [d,tt] of FC){T=f?tt:T0;const pool=all().slice(0,80).sort(()=>Math.random()-.5),x=pool.find(x=>!used.some(u=>u.s==x.o.s)&&(cnt.t[x.o.t]||0)<2&&(cnt.h[x.o.h]||0)<2);if(x){used.push(x.o);cnt.t[x.o.t]=(cnt.t[x.o.t]||0)+1;cnt.h[x.o.h]=(cnt.h[x.o.h]||0)+1;out.push({d,tt:T,o:x.o,tot:x.tot})}}T=T0;$('week').innerHTML=out.map(r=>`<div class="li" onclick='loadO(${JSON.stringify(r.o)})'><b>${r.d}</b><span class="mut">${r.tt}°</span>${mini(r.o)}<span>${lab(r.o)}</span><span class="sc">${r.tot}</span></div>`).join('')}function resetW(){W={...W0};renderW();rr()}
+function shuffle(){const a=all().filter(x=>ok(x.o)),x=a[Math.floor(Math.random()*Math.min(a.length,150))];if(x)loadO(x.o)}
+function best(){const x=all().find(x=>ok(x.o));if(x)loadO(x.o)}
+function loadO(o){sel={z:'none',...o};if(!winter)sel.z='none';renderPick();rr();show(0)}function load(i){loadO(favs[i])}
+function fav(){if(!favs.some(o=>SL.every(k=>o[k]==sel[k])))favs.push({...sel});renderRes()}function setC(n){C[n]={...sel};renderCmp();show(2)}
+const TB=['Builder','Top 5','Compare','Week','Wardrobe gaps'];$('nav').innerHTML=TB.map((t,i)=>`<button onclick="show(${i})">${t}</button>`).join('');
+function show(i){document.querySelectorAll('.tab').forEach((e,j)=>e.classList.toggle('on',i==j));[...$('nav').children].forEach((b,j)=>b.classList.toggle('on',i==j));if(i==3&&!$('week').innerHTML)renderWeek()}
+$('occ').innerHTML=Object.keys(OCC).map(o=>`<option>${o}</option>`).join('');
+renderPick();renderW();setT(27);show(0);if(innerWidth<700)toggleM();
+</script></body></html>
