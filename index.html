@@ -164,7 +164,7 @@ function init3(){try{const r=new THREE.WebGLRenderer({antialias:true,alpha:true}
 function tex(base,ink,kind){const c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d');q.fillStyle=base;q.fillRect(0,0,64,64);q.fillStyle=ink;
  for(let i=4;i<64;i+=16){if(kind=='stripe')q.fillRect(i,0,3,64);else for(let j=4;j<64;j+=16){q.beginPath();q.arc(i,j,kind=='dot'?2:4,0,7);q.fill()}}
  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(5,3);return t}
-function m3(){const old=document.querySelector('#res svg.mq');if(!old||!window.THREE)return;if(V===null)init3();if(!V)return;
+function m3(){const old=document.querySelector(mm?'#mp svg':'#res svg.mq');if(!old||!window.THREE)return;if(V===null)init3();if(!V)return;
  const G=V.g;while(G.children.length){const m=G.children[0];G.remove(m);m.geometry.dispose();if(m.material.map)m.material.map.dispose();m.material.dispose()}
  const s=g('s',sel.s),t=g('t',sel.t),b=g('b',sel.b),h=g('h',sel.h),z=g('z',winter?sel.z:'none'),tee=s.id=='tee',hz=z.id!='none';
  const mat=(col,map)=>new THREE.MeshStandardMaterial({color:map?'#ffffff':col,map:map||null,roughness:.85,side:THREE.DoubleSide});
@@ -183,6 +183,34 @@ function m3(){const old=document.querySelector('#res svg.mq');if(!old||!window.T
   for(const k of [-1,1]){const l=add(box(.09,.62,.025),BZ(),k*.12,2.7,.305);l.rotation.z=-k*.2}add(ball(.025),mat('#333333'),.07,2.2,.27)}
  old.replaceWith(V.e);V.draw()}
 const R0=renderRes;let d3=false;function to3(){d3=!d3;renderRes()}renderRes=function(){R0();const v=document.querySelector('#res svg.mq');if(!v||!window.THREE)return;v.insertAdjacentHTML('beforebegin',`<div class=row style='justify-content:center;margin-top:8px'><button class='btn ${d3?'':'pri'}' onclick='d3&&to3()'>2D</button><button class='btn ${d3?'pri':''}' onclick='d3||to3()'>3D</button></div>`);if(d3)m3()};
+let mm=false;
+const mz=document.createElement('div');mz.id='mz';document.body.prepend(mz);
+const mb=document.createElement('button');mb.className='btn';mb.textContent='Minimized';mb.style.margin='12px 0 0 8px';mb.onclick=()=>minz(true);$('mv').after(mb);
+const css=document.createElement('style');css.textContent=`#mz{display:none}body.min{overflow:hidden;min-height:0}body.min>header,body.min>nav,body.min>main{display:none}
+body.min #mz{position:fixed;inset:0;display:grid;gap:6px;background:var(--bg);padding:calc(6px + env(safe-area-inset-top,0px)) 8px calc(6px + env(safe-area-inset-bottom,0px));grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);overflow:auto}
+#mz .r{display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:center}#mz select,#mz input,#mz .btn{font-size:12px;padding:5px 8px;min-height:30px}#mz select{min-width:0;max-width:100%}#mz select[aria-label=Occasion]{max-width:130px}#mz input{accent-color:#c9a84c}
+#mp{display:flex;min-height:0;align-items:stretch;justify-content:center;gap:8px}#mp>div:first-child{height:100%;min-height:0;aspect-ratio:.6}#mp svg,#mp canvas{display:block;width:100%!important;height:100%!important;margin:0!important;object-fit:contain}
+.ms{align-self:center;width:130px;text-align:center;font-size:11px;color:var(--mut)}.ms b{display:block;font:700 38px 'Playfair Display';color:var(--gold)}
+.md{width:27px;height:27px;flex:none;border-radius:50%;border:2px solid #0004;cursor:pointer;font:700 10px sans-serif;color:#555;padding:0}.md.on{outline:3px solid var(--gold);outline-offset:1px}
+.mk{border:0;background:none;color:var(--mut);font:500 11px 'DM Sans';cursor:pointer;padding:2px}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px}.mc{display:flex;flex-direction:column;gap:5px;min-width:0}
+@media(min-width:760px){body.min #mz{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}#mz>.r{grid-column:1/-1}#mz .mc{justify-content:center}}`;document.head.append(css);
+function minz(on){mm=on;document.body.classList.toggle('min',on);if(on&&!WK.length)renderWeek();renderPick();rr()}
+function paint(){const r=sc(sel);
+ const dots=k=>`<button class=mk data-k=${k} onclick=lk(this.dataset.k);paint()>${NM[k]}${lock[k]?' 🔒':' 🔓'}</button>`+D[k].map(x=>`<button class='md ${pc(x)} ${sel[k]==x.id?'on':''}' style='background-color:${x.hex}' title='${x.label}' aria-label='${x.label}' data-k=${k} data-v=${x.id} onclick=pk(this.dataset.k,this.dataset.v)>${x.id=='tee'?'T':x.id=='none'?'✕':''}</button>`).join('');
+ const rows=q=>[...document.querySelectorAll(q)];
+ const pick=(title,q)=>`<select aria-label='${title}' data-q='${q}' onchange=document.querySelectorAll(this.dataset.q)[+this.value].click()><option>${title}</option>${rows(q).map((e,i)=>`<option value=${i}>${i+1}. ${[...e.querySelectorAll('span')].map(n=>n.textContent).join(' ')} (${e.querySelector('.sc').textContent})</option>`).join('')}</select>`;
+ const buy=`<select aria-label='Buy next'><option>Buy next</option>${rows('#gap>div').map(d=>`<optgroup label='${d.querySelector('h3').textContent}'>${[...d.querySelectorAll('.li')].map(e=>`<option>${e.querySelector('span').firstChild.textContent} ${e.querySelector('.sc').textContent}</option>`).join('')}</optgroup>`).join('')}</select>`;
+ mz.innerHTML=`<div class=r><button class=btn onclick=minz(false)>Full view</button><select aria-label=Occasion onchange=setOcc(this.value)>${Object.keys(OCC).map(o=>`<option ${o==occ?'selected':''}>${o}</option>`).join('')}</select><input aria-label=Temperature type=number min=5 max=45 step=0.5 value=${T} style='width:62px' onchange=setT(this.value)>°C<button class='btn ${winter?'pri':''}' onclick=toggleWinter()>❄</button><button class=btn onclick=d3=!d3;paint()>${d3?'2D':'3D'}</button></div>
+ <div id=mp><div>${fig(sel)}</div><div class=ms><b>${r.tot}</b>${rating(r.tot)}<p>${r.N[0]||r.P[0]||''}</p></div></div>
+ <div class=mc><div class=r>${dots('s')}</div><div class=r>${dots('t')} ${dots('b')}</div>${winter?`<div class=r>${dots('z')}</div>`:''}
+ <div class=r><button class=mk onclick=lk('h');paint()>Shoes${lock.h?' 🔒':' 🔓'}</button><select aria-label=Shoes data-k=h onchange=pk(this.dataset.k,this.value)>${D.h.map(x=>`<option value=${x.id} ${sel.h==x.id?'selected':''}>${x.label}</option>`).join('')}</select></div>
+ <div class=r><button class=btn onclick=shuffle()>🎲 Shuffle</button><button class=btn onclick=best()>✨ Best</button><button class=btn onclick=fav()>♥ Save</button><button class=btn onclick=setC('A');paint()>A: ${C.A?sc(C.A).tot:'set'}</button><button class=btn onclick=setC('B');paint()>B: ${C.B?sc(C.B).tot:'set'}</button></div>
+ <div class=mg>${pick('Top 10','#top .li')}${pick('Week','#week .li')}${pick('Favourites','#favs .li')}${buy}
+ <select aria-label='Weight' id=mw onchange=$('mwv').value=W[this.value]>${Object.keys(W).map(k=>`<option value=${k}>${FN[k]}</option>`).join('')}</select><input aria-label='Weight value' id=mwv type=range min=0 max=50 value=${W.harm} onchange=W[$('mw').value]=+this.value;renderW();rr()></div></div>`;
+ if(d3&&window.THREE)m3()}
+const R1=renderRes;renderRes=function(){R1();if(mm)paint()};
+const r1=rr;rr=function(){r1();if(mm)paint()};
 const TB=['Builder','Top 10','Compare','Week','Wardrobe gaps'];$('nav').innerHTML=TB.map((t,i)=>`<button onclick="show(${i})">${t}</button>`).join('');
 function show(i){document.querySelectorAll('.tab').forEach((e,j)=>e.classList.toggle('on',i==j));[...$('nav').children].forEach((b,j)=>b.classList.toggle('on',i==j));if(i==3&&!$('week').innerHTML)renderWeek()}
 $('occ').innerHTML=Object.keys(OCC).map(o=>`<option>${o}</option>`).join('');
