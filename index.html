@@ -215,4 +215,42 @@ const TB=['Builder','Top 10','Compare','Week','Wardrobe gaps'];$('nav').innerHTM
 function show(i){document.querySelectorAll('.tab').forEach((e,j)=>e.classList.toggle('on',i==j));[...$('nav').children].forEach((b,j)=>b.classList.toggle('on',i==j));if(i==3&&!$('week').innerHTML)renderWeek()}
 $('occ').innerHTML=Object.keys(OCC).map(o=>`<option>${o}</option>`).join('');
 renderPick();renderW();setT(27);show(0);if(innerWidth<700)toggleM();
-</script></body></html>
+</script><script>
+/* Locked compare tab: ranks every combination of the unlocked items */
+(()=>{
+const st=document.createElement('style');
+st.textContent=`.lcr{display:flex;align-items:center;gap:8px;margin-bottom:8px}.lcr>span{width:70px;flex:none;font-size:13px;color:var(--mut)}.lcr select{flex:1;min-width:0;max-width:340px;min-height:40px}.lcr .btn{width:118px;flex:none}details.li{display:block;cursor:default}details.li summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:30px}details.li summary::-webkit-details-marker{display:none}details.li summary .sc{margin-left:auto}.lcn{flex:1;min-width:0}`;
+document.head.append(st);
+const sec=document.createElement('section');sec.className='tab';sec.id='t5';
+sec.innerHTML=`<div class=card><h3>Locked compare</h3><div class=mut style='margin-bottom:12px'>Lock the items you want to keep. Every combination of the others is ranked below. Locks are shared with the Builder.</div><div id=lcpick></div></div><div class=card><h3 id=lct></h3><div id=lcl></div></div>`;
+document.querySelector('main').append(sec);
+const nb=document.createElement('button');nb.textContent='Locked compare';nb.onclick=()=>show(5);$('nav').append(nb);
+let limit=10,sig='',open=new Set(),list=[];
+const id=o=>SL.map(k=>o[k]).join('|');
+function fill(d){
+ const n=+d.dataset.i,o=list[n].o,r=sc(o),box=d.lastElementChild;
+ const svg=fig(o).replace(/(id=.|url[(]#)(pp|zp)/g,'$1lc'+n+'$2');
+ box.innerHTML=svg+`<div class=mut style='margin-bottom:8px'>${lab(o)}</div>${bars(r.f)}<h3 style='margin-top:10px'>Pros</h3><ul class='pc p'>${r.P.map(x=>`<li>${x}</li>`).join('')||'<li>None found</li>'}</ul><h3>Cons</h3><ul class='pc c'>${r.N.map(x=>`<li>${x}</li>`).join('')||'<li>None found</li>'}</ul>`;
+}
+function draw(){
+ if(!sec.classList.contains('on'))return;
+ $('lcpick').innerHTML=SL.map(k=>`<div class=lcr><span>${NM[k]}</span><select aria-label='${NM[k]}' data-k=${k} onchange=pk(this.dataset.k,this.value)>${D[k].map(x=>`<option value=${x.id} ${sel[k]==x.id?'selected':''}>${x.label}</option>`).join('')}</select><button class='btn ${lock[k]?'pri':''}' aria-pressed=${!!lock[k]} data-k=${k} onclick=lk(this.dataset.k)>${lock[k]?'🔒 Locked':'🔓 Unlocked'}</button></div>`).join('');
+ const free=SL.filter(k=>!lock[k]);
+ const s=JSON.stringify([SL.map(k=>lock[k]?sel[k]:'*'),occ,T,winter,W]);
+ if(s!=sig){sig=s;limit=10;open.clear()}
+ if(!free.length){list=[];$('lct').textContent='Nothing to compare';$('lcl').innerHTML='<div class=mut>Unlock at least one item to compare its options.</div>';return}
+ list=all().filter(x=>ok(x.o));
+ $('lct').textContent=list.length+' options for '+free.map(k=>NM[k].toLowerCase()).join(', ');
+ $('lcl').innerHTML=`<div class=mut style='margin-bottom:8px'>${occ} at ${T}°C</div>`+list.slice(0,limit).map((x,i)=>`<details class=li data-i=${i} ${open.has(id(x.o))?'open':''}><summary><b>#${i+1}</b><div class=mini>${free.map(k=>`<i style='background:${g(k,x.o[k]).hex}'></i>`).join('')}</div><span class=lcn>${free.map(k=>g(k,x.o[k]).label).join(' · ')}${SL.every(k=>x.o[k]==sel[k])?` <span class=win>(current)</span>`:''}</span><span class=sc>${x.tot}</span></summary><div></div></details>`).join('')+(list.length>limit?`<button class=btn id=lcm>Show 10 more (${list.length-limit} left)</button>`:'');
+ $('lcl').querySelectorAll('details').forEach(d=>{
+  if(d.open)fill(d);
+  d.ontoggle=()=>{const key=id(list[+d.dataset.i].o);if(d.open){open.add(key);fill(d)}else open.delete(key)};
+ });
+ const m=$('lcm');if(m)m.onclick=()=>{limit+=10;draw()};
+}
+const p0=renderPick;renderPick=function(){p0();draw()};
+const r0=rr;rr=function(){r0();draw()};
+const s0=show;show=function(i){s0(i);draw()};
+})();
+</script>
+</body></html>
