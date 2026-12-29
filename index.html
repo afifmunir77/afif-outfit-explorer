@@ -253,4 +253,31 @@ const r0=rr;rr=function(){r0();draw()};
 const s0=show;show=function(i){s0(i);draw()};
 })();
 </script>
+<script>
+/* Previous and next arrows beside each garment on the preview */
+(()=>{
+const st=document.createElement('style');
+st.textContent=`.aw{position:relative;width:max-content;max-width:100%;margin:0 auto}.aw.d2{padding:0 44px}.ar{position:absolute;transform:translateY(-50%);width:34px;height:34px;padding:0;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:20px/1 'DM Sans',sans-serif;cursor:pointer;z-index:2;touch-action:manipulation}.ar:hover{border-color:var(--gold)}.al{left:0}.an{right:0}#mp>div:first-child{position:relative}#mp .ar{width:30px;height:30px}`;
+document.head.append(st);
+function add(box,three){
+ const Y=three?{z:25,s:winter?35:33,b:47,t:68,h:90}:{z:24,s:winter?38:36,b:54.5,t:71,h:91};
+ SL.forEach(k=>[-1,1].forEach(d=>{
+  const b=document.createElement('button'),word=(d<0?'Previous ':'Next ')+NM[k].toLowerCase();
+  b.className='ar '+(d<0?'al':'an');b.textContent=d<0?'‹':'›';b.title=word;b.setAttribute('aria-label',word);b.dataset.a=k+d;b.style.top=Y[k]+'%';
+  b.onclick=()=>{const a=D[k],i=a.findIndex(x=>x.id==sel[k]);pk(k,a[(i+d+a.length)%a.length].id);const n=document.querySelector((mm?'#mp':'#res')+` [data-a=${k+d}]`);if(n)n.focus({preventScroll:true})};
+  box.append(b);
+ }));
+}
+function onBuilder(){
+ const el=document.querySelector('#res svg.mq')||(V&&V.e.closest('#res')&&V.e);
+ if(!el||el.parentNode.classList.contains('aw'))return;
+ const three=el.tagName=='CANVAS',w=document.createElement('div'),c=document.createElement('div');
+ w.className='aw'+(three?'':' d2');el.before(w);w.append(el);add(w,three);
+ c.className='mut';c.style.textAlign='center';c.textContent=lab(sel);w.after(c);
+}
+const R=renderRes;renderRes=function(){R();onBuilder()};
+const P=paint;paint=function(){P();const box=document.querySelector('#mp>div');if(box)add(box,d3&&!!V)};
+renderRes();
+})();
+</script>
 </body></html>
