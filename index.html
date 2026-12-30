@@ -62,7 +62,7 @@ body.m nav button{flex:none;min-height:44px}body.m .btn{min-height:44px}body.m .
 <section class="tab" id="t4"><div class=card><h3>Top 10 to add to your collection</h3><div class=mut style='margin-bottom:12px'>+N is the number of new outfits scoring 85 or more under your current settings. Best is the average of the item’s 20 strongest outfits. Colour harmony for new shirts and trousers is estimated from your closest owned colour.</div><div id=gap style='display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;align-items:start'></div></div></section>
 </main>
 <script src=https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js></script><script>
-const HD='#4f4244',HL='#ab9e9f',hc=(x,y)=>(((x+y)%4<2?x:y)%8<4?HD:HL);
+const hc=(x,y)=>(((x+y)%4<2?x:y)%8<4?(x%8<4?'#53423f':'#4f465a'):(y%8<4?'#ab9ea5':'#a89793'));
 const HR=[...Array(64).keys()].map(i=>`<rect x='${i%8}' y='${i>>3}' width='1.02' height='1.02' fill='${hc(i%8,i>>3)}'/>`).join('');
 document.head.insertAdjacentHTML('beforeend',`<style>.phound{background-size:11px 11px;background-image:url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'>${HR}</svg>`)}")}</style>`);
 const mk=(sl,a)=>a.map(x=>{const o={id:x[0],label:x[1],hex:x[2],f:x[3]};if(sl=='h'){o.c=x[4];o.sm=x[5];o.wi=x[6]}else{o.pat=x[4];o.k=x[5]}if(sl=='b')o.c=x[0];return o});
