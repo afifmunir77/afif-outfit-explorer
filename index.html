@@ -40,25 +40,25 @@ ul.pc{list-style:none;padding:0;font-size:13.5px}ul.pc li{padding:4px 0 4px 22px
 body.m main{max-width:480px;padding:14px 12px 100px}body.m .grid{grid-template-columns:1fr}body.m header{padding:16px 12px 12px}
 body.m nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}
 body.m nav button{flex:none;min-height:44px}body.m .btn{min-height:44px}body.m .chip{padding:9px 14px 9px 8px;font-size:14px}body.m .li{padding:12px;flex-wrap:wrap}body.m .ctl span{width:74px}body.m .mq{width:170px}body.m input[type=range]{height:28px}
-</style></head><body>
-<header><small>Ready today. Growing tomorrow.</small><h1>Afif’s <span>Outfit Explorer</span></h1><button class="btn" id="mv" onclick="toggleM()" style="margin-top:12px">📱 Mobile view</button></header>
+.chip.pv{outline:2px dashed var(--gold);outline-offset:1px}.why{margin:0 0 8px}</style></head><body>
+<header><small>Ready today. Growing tomorrow.</small><h1>Afif’s <span>Outfit Explorer</span></h1><button class="btn" id="mv" onclick="toggleM()" style="margin-top:12px">📱 Mobile view</button> <button class="btn pri" id="seas" onclick="toggleWinter()" style="margin:12px 0 0 8px">&#10052; Winter: on</button></header>
 <nav id="nav"></nav>
 <main>
 <section class="tab on" id="t0">
  <div class="grid"><div>
   <div class="card" id="pick"></div>
   <div class="card"><h3>Tweak the scoring</h3>
-   <div class="row"><select id="occ" onchange="setOcc(this.value)"></select><button class="btn" id="seas" onclick="toggleWinter()">❄ Winter: off</button><button class="btn" onclick="resetW()">Reset weights</button></div><div class="ctl" style="margin-top:10px"><span>Temperature</span><input type="range" id="tr" min="8" max="40" step="0.5" value="27" oninput="setT(this.value)"><input type="number" id="tn" min="5" max="45" step="0.5" value="27" style="width:64px;padding:6px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)" oninput="setT(this.value)"><b>°C</b></div><div class="row"><button class="btn" onclick="setT(16)">Cool 16°</button><button class="btn" onclick="setT(22)">Mild 22°</button><button class="btn" onclick="setT(27)">Today 27°</button><button class="btn" onclick="setT(34)">Hot 34°</button></div><div class="mut" id="tnote" style="margin-top:6px"></div>
+   <div class="row"><select id="occ" onchange="setOcc(this.value)"></select><button class="btn" onclick="resetW()">Reset weights</button></div><div class="ctl" style="margin-top:10px"><span>Temperature</span><input type="range" id="tr" min="8" max="40" step="0.5" value="22" oninput="setT(this.value)"><input type="number" id="tn" min="5" max="45" step="0.5" value="22" style="width:64px;padding:6px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)" oninput="setT(this.value)"><b>°C</b></div><div class="row"><button class="btn" onclick="setT(16)">Cool 16°</button><button class="btn" onclick="setT(22)">Mild 22°</button><button class="btn" onclick="setT(27)">Today 27°</button><button class="btn" onclick="setT(34)">Hot 34°</button></div><div class="mut" id="tnote" style="margin-top:6px"></div>
    <div id="wts" style="margin-top:8px"></div></div>
  </div><div>
-  <div class="card"><div class="row" style="margin-bottom:6px"><button class="btn pri" onclick="shuffle()">🎲 Shuffle</button><button class="btn" onclick="best()">✨ Best for the rest</button><button class="btn" onclick="fav()">♥ Save</button><button class="btn" onclick="setC('A')">Set A</button><button class="btn" onclick="setC('B')">Set B</button></div>
-   <div class="mut">Lock 🔒 any item, then shuffle or auto-complete the rest.</div><div id="res"></div></div>
+  <div class="card"><div class="row" style="margin-bottom:6px"><button class="btn pri" onclick="shuffle()">🎲 Shuffle</button><button class="btn" onclick="best()">✨ Best from ticks</button><button class="btn" onclick="fav()">♥ Save</button><button class="btn" onclick="setC('A')">Set A</button><button class="btn" onclick="setC('B')">Set B</button></div>
+   <div class="mut">Tick as many items as you like in each group. Shuffle, Best, Standings and Week use only those.</div><div id="res"></div></div>
   <div class="card"><h3>Favourites</h3><div id="favs"><span class="mut">Nothing saved yet (kept for this session).</span></div></div>
  </div></div>
 </section>
 <section class="tab" id="t1"><div class="card"><h3 id="topT"></h3><div id="top"></div></div></section>
 <section class="tab" id="t2"><div class="card"><h3>Compare two outfits</h3><div class="grid" id="cmp"></div></div></section>
-<section class="tab" id="t3"><div class="card"><div class="row" style="justify-content:space-between"><h3>Work week (Sun–Thu)</h3><button class="btn pri" onclick="renderWeek()">Regenerate</button></div><div class="mut" style="margin-bottom:8px">Unique shirts; trousers and shoes used at most twice. <label><input type="checkbox" id="wf" checked onchange="renderWeek()"> Pick outfits using Dhaka forecast highs (27–29°C). Scores use your temperature</label></div><div id="week"></div></div></section>
+<section class="tab" id="t3"><div class="card"><div class="row" style="justify-content:space-between"><h3>Work week (Sun–Thu)</h3><button class="btn pri" onclick="renderWeek()">Regenerate</button></div><div class="mut" style="margin-bottom:8px">A different shirt each day; if you tick fewer than five, they repeat evenly. Trousers and shoes are used at most twice where your ticks allow. <label><input type="checkbox" id="wf" checked onchange="renderWeek()"> Pick outfits using Dhaka forecast highs (27–29°C). Scores use your temperature</label></div><div id="week"></div></div></section>
 <section class="tab" id="t4"><div class=card><h3>Top 10 to add to your collection</h3><div class=mut style='margin-bottom:12px'>+N is the number of new outfits scoring 85 or more under your current settings. Best is the average of the item’s 20 strongest outfits. Colour harmony for new shirts and trousers is estimated from your closest owned colour.</div><div id=gap style='display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;align-items:start'></div></div></section>
 </main>
 <script src=https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js></script><script>
@@ -71,12 +71,12 @@ t:mk('t',[['khaki','Khaki','#c4b49a',6],['black','Black','#1a1a1a',9],['brown','
 b:mk('b',[['brown','Brown','#8b5a33',7],['coffee','Coffee','#4a2c1a',7],['black','Black','#1a1a1a',9]]),
 z:mk('z',[['none','No blazer','#00000000',0],['blk','Black','#1a1a1a',9,0,1],['kg','Khaki / Golden','#b89b5e',7],['blu','Blue','#2e62b5',8],['bas','Black / Ash Houndstooth','#666568',9,'hound',0],['bdt','Black Dot','#1a1a1a',8,'dot',1]]),
 h:mk('h',[['ox','Oxford (Black)','#1a1a1a',10,'black',70,75],['de','Derby (Brown)','#7a4a28',8,'brown',75,80],['ch','Chukka (Brown)','#8b5a33',5,'brown',50,85],['ce','Chelsea Boot (Coffee)','#4a2c1a',6,'coffee',40,92],['spb','Slip-on (Brown)','#7a4a28',4,'brown',90,55],['spk','Slip-on (Black)','#1a1a1a',4,'black',90,55]])};
-const NM={z:'Blazer',s:'Shirt',t:'Trousers',b:'Belt',h:'Shoes'};let SL=['s','t','b','h'];
+const NM={z:'Blazer',s:'Shirt',t:'Trousers',b:'Belt',h:'Shoes'};let SL=['z','s','t','b','h'];
 const H={white:[95,86,88,89,72],black:[72,66,74,86,88],gp:[82,80,84,74,70],teal:[90,80,85,86,82],dg:[80,86,62,68,86],roy:[88,82,76,91,86],red:[78,84,60,86,80],navy:[93,70,80,88,88],flo:[90,74,84,86,80],blue:[86,80,74,83,84],olive:[90,80,86,74,70],tee:[92,90,88,86,78],polo:[92,90,88,86,78],polog:[90,70,72,82,84],poloy:[84,82,70,84,86],mar:[92,74,62,84,86],aqua:[76,84,74,86,70],pink:[78,84,70,92,82]};
 const Z={blk:[78,70,60,90,86],kg:[70,90,78,84,76],blu:[92,80,72,88,90],bas:[76,78,60,92,88],bdt:[76,76,58,90,86]};
 const OCC={'Lecture':6.5,'Faculty meeting':8,'Presentation':7.5,'Casual / campus':4.5,'Event / dinner':8.5,'Exam invigilator duty':7};const art=o=>/^[aeiou]/i.test(o)?'an ':'a ';
 const W0={harm:30,con:15,form:20,coord:20,clim:15},FN={harm:'Colour harmony',con:'Contrast',form:'Formality fit',coord:'Belt · shoe · trouser',clim:'Climate comfort'};
-let W={...W0},occ='Lecture',T=27,winter=false,preT=null,sel={z:'none',s:'white',t:'khaki',b:'brown',h:'de'},lock={},favs=[],C={A:null,B:null},cache={};
+let W={...W0},occ='Lecture',T=22,winter=true,preT=null,sel={z:'none',s:'white',t:'khaki',b:'brown',h:'de'},tick=loadTicks(),favs=[],C={A:null,B:null},cache={};
 const g=(sl,id)=>D[sl].find(x=>x.id==id)||(sl=='z'?D.z[0]:undefined),zs=()=>winter?D.z:[D.z[0]],pc=x=>x.pat=='hound'?'phound':x.pat=='stripe'?'pstripe':x.pat=='dot'?'pdot':x.pat?'pat':'',$=id=>document.getElementById(id),cl=v=>Math.max(0,Math.min(100,Math.round(v)));
 const L=h=>(.299*parseInt(h.substr(1,2),16)+.587*parseInt(h.substr(3,2),16)+.114*parseInt(h.substr(5,2),16))/255;
 function sc(o,shoeX){const s=g('s',o.s),t=g('t',o.t),b=g('b',o.b),h=shoeX||g('h',o.h),z=g('z',winter?o.z||'none':'none'),hz=z.id!='none',ti=D.t.findIndex(x=>x.id==o.t),P=[],N=[];
@@ -105,8 +105,7 @@ function sc(o,shoeX){const s=g('s',o.s),t=g('t',o.t),b=g('b',o.b),h=shoeX||g('h'
  const tot=cl(Object.keys(f).reduce((a,k)=>a+f[k]*W[k],0)/(Object.values(W).reduce((a,b)=>a+b,0)||1));return{f,tot,P,N}}
 const key=()=>JSON.stringify([occ,T,winter,W]);
 function all(){const k=key();if(cache.k==k)return cache.a;const a=[];for(const z of zs())for(const s of D.s)for(const t of D.t)for(const b of D.b)for(const h of D.h){const o={z:z.id,s:s.id,t:t.id,b:b.id,h:h.id};a.push({o,tot:sc(o).tot})}a.sort((x,y)=>y.tot-x.tot);cache={k,a};return a}
-const ok=o=>SL.every(k=>!lock[k]||o[k]==sel[k]);
-const rating=n=>n>=90?'Excellent':n>=80?'Great':n>=70?'Good':n>=60?'Okay':'Needs work';
+const ok=o=>SL.every(k=>allowed(k,o[k]));function allowed(k,id){const t=tick[k];return t.length?t.includes(id):!(k=='z'&&winter&&id=='none')}function loadTicks(){let v={};try{v=JSON.parse(localStorage.getItem('afif-ticks'))||{}}catch(e){}const o={};for(const k of ['z','s','t','b','h'])o[k]=(Array.isArray(v[k])?v[k]:[]).filter(id=>D[k].some(x=>x.id==id));return o}const rating=n=>n>=90?'Excellent':n>=80?'Great':n>=70?'Good':n>=60?'Okay':'Needs work';
 function fig(o){const s=g('s',o.s),t=g('t',o.t),b=g('b',o.b),h=g('h',o.h);return `<div class="fig"><div class="f-s ${s.pat?'pat':''}" style="background-color:${s.hex}"></div><div class="f-b" style="background:${b.hex}"></div><div class="f-t" style="background:${t.hex}"></div><div class="f-h" style="background:${h.hex}"></div></div>`}
 function hsl(s){return s.id=='tee'||/^polo/.test(s.id)}function blz(z,s,pid,K,dk){if(z.id=='none')return'';const bp='M62 68 Q100 54 138 68 L160 84 L164 200 L146 202 L137 124 L134 214 L66 214 L63 124 L54 202 L36 200 L40 84Z',ov=d=>z.pat?`<path d="${d}" fill="url(#zp${z.pat})"/>`:'',V='M85 63 L115 63 L100 158Z',tee=s.id=='tee',
  lap=d=>`<path d="${d}" fill="${z.hex}" ${K}/>${ov(d)}`;
@@ -117,14 +116,12 @@ const SK=o=>SL.filter(k=>k!='z'||g('z',o.z).id!='none');
 const mini=o=>`<div class="mini">${SK(o).map(k=>`<i style="background:${g(k,o[k]).hex}" title="${g(k,o[k]).label}"></i>`).join('')}</div>`;
 const lab=o=>SK(o).map(k=>g(k,o[k]).label).join(' · ');
 const bars=f=>Object.keys(f).map(k=>`<div class="bar"><span>${FN[k]}</span><u><i style="width:${f[k]}%"></i></u><b>${f[k]}</b></div>`).join('');
-function renderPick(){$('pick').innerHTML=SL.map(k=>`<div class="slot"><h4>${NM[k]}${k=='h'?'':''}<button class="lock ${lock[k]?'on':''}" onclick="lk('${k}')" title="Lock">${lock[k]?'🔒':'🔓'}</button></h4><div class="row">${D[k].map(x=>`<button class="chip ${sel[k]==x.id?'sel':''}" onclick="pk('${k}','${x.id}')"><i class="${pc(x)}" style="background-color:${x.hex}"></i>${x.label}</button>`).join('')}</div></div>`).join('')}
-function renderRes(){const r=sc(sel),a=all(),rank=a.findIndex(x=>SL.every(k=>x.o[k]==sel[k]))+1;
- const swaps=SL.map(k=>{let bs=null;for(const x of D[k]){if(x.id==sel[k])continue;const v=sc({...sel,[k]:x.id}).tot;if(!bs||v>bs.v)bs={x,v}}return bs.v-r.tot>=2?`<button class="sw" onclick="pk('${k}','${bs.x.id}')">Swap ${NM[k].toLowerCase()} → <b>${bs.x.label}</b> <span class="win">+${bs.v-r.tot}</span></button>`:''}).join('');
- $('res').innerHTML=fig(sel)+`<div class="row" style="gap:16px;margin:10px 0"><div class="ring" style="--p:${r.tot}%"><div>${r.tot}<small>/ 100</small></div></div><div><h3 style="margin:0">${rating(r.tot)}</h3><div class="mut">Rank ${rank} of ${a.length} for ${occ.toLowerCase()} at ${T}°C</div></div></div>${bars(r.f)}
+function renderPick(){$('pick').innerHTML=SL.map(k=>`<div class=slot><h4>${NM[k]} <span class=mut>${tick[k].length?tick[k].length+' ticked':'any'}</span> ${tick[k].length?`<button class=lock onclick=clearK('${k}')>Clear</button>`:''}</h4><div class=row>${D[k].map(x=>{const on=tick[k].includes(x.id);return `<button class='chip ${on?'sel':''} ${sel[k]==x.id?'pv':''}' aria-pressed=${on} onclick=pk('${k}','${x.id}')><i class='${pc(x)}' style='background-color:${x.hex}'></i>${on?'&#10003; ':''}${x.label}</button>`}).join('')}</div></div>`).join('')}function renderRes(){const r=sc(sel),a=all().filter(x=>ok(x.o)),rank=a.findIndex(x=>SL.every(k=>x.o[k]==sel[k]))+1;
+ const swaps=SL.map(k=>{let bs=null;for(const x of D[k]){if(x.id==sel[k]||!allowed(k,x.id))continue;const v=sc({...sel,[k]:x.id}).tot;if(!bs||v>bs.v)bs={x,v}}return bs&&bs.v-r.tot>=2?`<button class="sw" onclick="use('${k}','${bs.x.id}')">Swap ${NM[k].toLowerCase()} → <b>${bs.x.label}</b> <span class="win">+${bs.v-r.tot}</span></button>`:''}).join('');
+ $('res').innerHTML=fig(sel)+`<div class="row" style="gap:16px;margin:10px 0"><div class="ring" style="--p:${r.tot}%"><div>${r.tot}<small>/ 100</small></div></div><div><h3 style="margin:0">${rating(r.tot)}</h3><div class="mut">${rank?'Rank '+rank+' of '+a.length:'Outside your ticks,'} for ${occ.toLowerCase()} at ${T}°C</div></div></div>${bars(r.f)}
  <h3 style="margin-top:12px">Pros</h3><ul class="pc p">${r.P.map(x=>`<li>${x}</li>`).join('')||'<li>—</li>'}</ul><h3>Cons</h3><ul class="pc c">${r.N.map(x=>`<li>${x}</li>`).join('')||'<li>None found</li>'}</ul>${swaps?'<h3>Quick fixes</h3>'+swaps:''}`;
  $('favs').innerHTML=favs.length?favs.map((o,i)=>`<div class="li" onclick="load(${i})">${mini(o)}<span class="mut">${lab(o)}</span><span class="sc">${sc(o).tot}</span></div>`).join(''):'<span class="mut">Nothing saved yet (kept for this session).</span>'}
-function renderTop(){const lk=SL.some(k=>lock[k]);$('topT').textContent='Top 10 for '+occ.toLowerCase()+(lk?' (with your locks)':'');$('top').innerHTML=all().filter(x=>(!winter||x.o.z!=`none`)&&ok(winter&&sel.z==`none`?{...x.o,z:`none`}:x.o)).slice(0,10).map((x,i)=>`<div class="li" onclick='loadO(${JSON.stringify(x.o)})'><b>#${i+1}</b>${mini(x.o)}<span>${lab(x.o)}</span><span class="sc">${x.tot}</span></div>`).join('')}
-function renderCmp(){const s=['A','B'].map(n=>C[n]?sc(C[n]).tot:-1);$('cmp').innerHTML=['A','B'].map((n,i)=>`<div class="card" style="margin:0"><h3>Outfit ${n} ${s[i]>=0&&s[i]>s[1-i]?'<span class="win">★ Winner</span>':''}</h3>${C[n]?fig(C[n])+`<div class="mut">${lab(C[n])}</div><h3 style="margin-top:8px">${s[i]} / 100</h3>`+bars(sc(C[n]).f)+`<ul class="pc c">${sc(C[n]).N.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<div class="mut">Press “Set '+n+'” on the Builder tab.</div>'}</div>`).join('')}
+var shown=25;function renderTop(){const list=all().filter(x=>ok(x.o)),ks=SL.filter(k=>tick[k].length);$('topT').textContent='Standings for '+occ.toLowerCase()+' ('+list.length+' outfits)';$('top').innerHTML=`<div class=mut style='margin-bottom:8px'>${ks.length?ks.map(k=>NM[k]+': '+tick[k].map(id=>g(k,id).label).join(', ')).join('<br>')+'<br><button class=btn onclick=clearT()>Clear all ticks</button>':'Nothing ticked, so every item is included. Tick items on the Builder tab to narrow this.'}</div>`+list.slice(0,shown).map((x,i)=>`<div class=li onclick='loadO(${JSON.stringify(x.o)})'><b>#${i+1}</b>${mini(x.o)}<span>${lab(x.o)}</span><button class=btn onclick='why(event,${JSON.stringify(x.o)})'>Details</button><span class=sc>${x.tot}</span></div>`).join('')+(list.length>shown?`<button class=btn onclick=more()>Show more (${list.length-shown} left)</button>`:'')}function more(){shown+=25;renderTop()}let whyN=0;function why(e,o){e.stopPropagation();const row=e.target.closest('.li'),nx=row.nextElementSibling;if(nx&&nx.classList.contains('why')){nx.remove();return}sel={z:'none',...o};renderPick();renderRes();const r=sc(o),d=document.createElement('div');d.className='card why';whyN++;d.innerHTML=fig(o).replace(/(id=.|url[(]#)(pp|zp)/g,'$1why'+whyN+'$2')+bars(r.f)+`<h3>Pros</h3><ul class='pc p'>${r.P.map(x=>`<li>${x}</li>`).join('')||'<li>None found</li>'}</ul><h3>Cons</h3><ul class='pc c'>${r.N.map(x=>`<li>${x}</li>`).join('')||'<li>None found</li>'}</ul>`;row.after(d)}function renderCmp(){const s=['A','B'].map(n=>C[n]?sc(C[n]).tot:-1);$('cmp').innerHTML=['A','B'].map((n,i)=>`<div class="card" style="margin:0"><h3>Outfit ${n} ${s[i]>=0&&s[i]>s[1-i]?'<span class="win">★ Winner</span>':''}</h3>${C[n]?fig(C[n])+`<div class="mut">${lab(C[n])}</div><h3 style="margin-top:8px">${s[i]} / 100</h3>`+bars(sc(C[n]).f)+`<ul class="pc c">${sc(C[n]).N.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<div class="mut">Press “Set '+n+'” on the Builder tab.</div>'}</div>`).join('')}
 function renderWeekOld(){const pool=all().slice(0,80).sort(()=>Math.random()-.5),used=[],cnt={t:{},h:{}};
  for(const x of pool){if(used.length==5)break;if(used.some(u=>u.s==x.o.s)||(cnt.t[x.o.t]||0)>=2||(cnt.h[x.o.h]||0)>=2)continue;used.push(x.o);cnt.t[x.o.t]=(cnt.t[x.o.t]||0)+1;cnt.h[x.o.h]=(cnt.h[x.o.h]||0)+1}
  $('week').innerHTML=used.map((o,i)=>`<div class="li" onclick='loadO(${JSON.stringify(o)})'><b>${['Sun','Mon','Tue','Wed','Thu'][i]}</b>${mini(o)}<span>${lab(o)}</span><span class="sc">${sc(o).tot}</span></div>`).join('')}
@@ -146,14 +143,10 @@ function rate(k,c){const it={id:'new',label:c[0],hex:c[1],f:c[2]},zl=winter?D.z.
  return {label:c[0],hex:c[1],n:v.filter(x=>x>=85).length,av:Math.round(top.reduce((a,b)=>a+b,0)/top.length)}}
 function renderGap(){$('gap').innerHTML=[['Shirts','s',CS],['Trousers','t',CT],['Shoes','h',CH],['Belts','b',CB]].map(([title,k,list])=>`<div><h3>${title}</h3>${list.map(c=>rate(k,c)).sort((a,b)=>b.n-a.n||b.av-a.av).slice(0,10).map((r,i)=>`<div class=li style='cursor:default;gap:8px;padding:8px'><b>${i+1}</b><i style='width:20px;height:20px;flex:none;border-radius:50%;border:1px solid #0003;background:${r.hex}'></i><span>${r.label}<br><span class=mut>best ${r.av}</span></span><span class=sc style='font-size:16px'>+${r.n}</span></div>`).join('')}</div>`).join('')}
 function renderW(){$('wts').innerHTML=Object.keys(W).map(k=>`<div class="ctl"><span>${FN[k]}</span><input type="range" min="0" max="50" value="${W[k]}" oninput="W['${k}']=+this.value;this.nextElementSibling.textContent=this.value;rr()"><b>${W[k]}</b></div>`).join('')}
-function rr(){renderRes();renderTop();renderGap();renderCmp();paintWeek()}
-function pk(k,id){sel[k]=id;renderPick();rr()}function lk(k){lock[k]=!lock[k];renderPick();renderTop()}
-function toggleWinter(){winter=!winter;SL=winter?['z','s','t','b','h']:['s','t','b','h'];const b=$('seas');b.textContent=winter?'❄ Winter: on':'❄ Winter: off';b.classList.toggle('pri',winter);
- if(!winter){sel.z='none';lock.z=false}renderPick();
- if(winter&&T>20){preT=T;setT(16)}else if(!winter&&preT!=null&&T==16){const p=preT;preT=null;setT(p)}else{preT=null;rr()}}
-function setOcc(v){occ=v;rr()}function toggleM(){const on=document.body.classList.toggle('m');$('mv').textContent=on?'🖥 Desktop view':'📱 Mobile view'}function setT(v){v=parseFloat(v);if(isNaN(v))return;T=Math.max(5,Math.min(45,v));$('tr').value=T;if(document.activeElement!=$('tn'))$('tn').value=T;$('tnote').textContent='Dhaka now: 22°C · today 18–29°C · this week’s highs 27–29°C. Scoring at '+T+'°C — '+(T<14?'cold: layers, darker shirts and boots score well':T<20?'cool: darker shirts and closed shoes are comfortable':T<26?'mild: most things work':T<31?'warm: light shirts and slip-ons gain':'hot: light shirts and slip-ons win')+'.';rr()}
+function rr(){renderRes();renderTop();if(document.body.classList.contains('min')||$('t4').classList.contains('on'))renderGap();renderCmp();paintWeek()}
+function pk(k,id){const t=tick[k],i=t.indexOf(id);if(i<0)t.push(id);else t.splice(i,1);changed()}function clearK(k){tick[k]=[];changed()}function clearT(){for(const k in tick)tick[k]=[];changed()}function use(k,id){sel[k]=id;renderPick();rr()}function changed(){try{localStorage.setItem('afif-ticks',JSON.stringify(tick))}catch(e){}shown=25;const a=all().find(x=>ok(x.o));if(a)sel={z:'none',...a.o};renderPick();rr();if(WK.length)renderWeek()}function toggleWinter(){winter=!winter;SL=winter?['z','s','t','b','h']:['s','t','b','h'];const b=$('seas');b.innerHTML='&#10052; Winter: '+(winter?'on':'off');b.classList.toggle('pri',winter);if(!winter)sel.z='none';changed()}function setOcc(v){occ=v;rr()}function toggleM(){const on=document.body.classList.toggle('m');$('mv').textContent=on?'🖥 Desktop view':'📱 Mobile view'}function setT(v){v=parseFloat(v);if(isNaN(v))return;T=Math.max(5,Math.min(45,v));$('tr').value=T;if(document.activeElement!=$('tn'))$('tn').value=T;$('tnote').textContent='Dhaka now: 22°C · today 18–29°C · this week’s highs 27–29°C. Scoring at '+T+'°C — '+(T<14?'cold: layers, darker shirts and boots score well':T<20?'cool: darker shirts and closed shoes are comfortable':T<26?'mild: most things work':T<31?'warm: light shirts and slip-ons gain':'hot: light shirts and slip-ons win')+'.';rr()}
 let WK=[];const FC=[['Sun',29.4],['Mon',28.7],['Tue',27.9],['Wed',27.2],['Thu',26.9]];
-function renderWeek(){const T0=T,f=$('wf').checked,used=[],cnt={t:{},h:{}},out=[];for(const [d,tt] of FC){T=f?tt:T0;const pool=all().slice(0,80).sort(()=>Math.random()-.5),x=pool.find(x=>!used.some(u=>u.s==x.o.s)&&(cnt.t[x.o.t]||0)<2&&(cnt.h[x.o.h]||0)<2);if(x){used.push(x.o);cnt.t[x.o.t]=(cnt.t[x.o.t]||0)+1;cnt.h[x.o.h]=(cnt.h[x.o.h]||0)+1;out.push({d,tt:T,o:x.o,tot:x.tot})}}T=T0;WK=out;paintWeek()}function paintWeek(){$('week').innerHTML=WK.map(r=>`<div class="li" onclick='loadO(${JSON.stringify(r.o)})'><b>${r.d}</b><span class="mut">${r.tt}°</span>${mini(r.o)}<span>${lab(r.o)}</span><span class="sc">${sc(r.o).tot}</span></div>`).join('')}function resetW(){W={...W0};renderW();rr()}
+function renderWeek(){const T0=T,f=$('wf').checked,cnt={s:{},t:{},h:{}},out=[];for(const [d,tt] of FC){T=f?tt:T0;const pool=all().filter(x=>ok(x.o)),uniq=k=>[...new Set(pool.map(x=>x.o[k]))],cap=k=>Math.max(2,Math.ceil(5/uniq(k).length)),ct=cap('t'),ch=cap('h'),low=Math.min(...uniq('s').map(id=>cnt.s[id]||0)),even=pool.filter(x=>(cnt.s[x.o.s]||0)==low);let c=even.filter(x=>(cnt.t[x.o.t]||0)<ct&&(cnt.h[x.o.h]||0)<ch);if(!c.length)c=even;const p=c.slice(0,80),x=p[Math.floor(Math.random()*p.length)];if(x){for(const k of ['s','t','h'])cnt[k][x.o[k]]=(cnt[k][x.o[k]]||0)+1;out.push({d,tt:T,o:x.o,tot:x.tot})}}T=T0;WK=out;paintWeek()}function paintWeek(){$('week').innerHTML=WK.map(r=>`<div class="li" onclick='loadO(${JSON.stringify(r.o)})'><b>${r.d}</b><span class="mut">${r.tt}°</span>${mini(r.o)}<span>${lab(r.o)}</span><span class="sc">${sc(r.o).tot}</span></div>`).join('')}function resetW(){W={...W0};renderW();rr()}
 function shuffle(){const a=all().filter(x=>ok(x.o)),x=a[Math.floor(Math.random()*Math.min(a.length,150))];if(x)loadO(x.o)}
 function best(){const x=all().find(x=>ok(x.o));if(x)loadO(x.o)}
 function loadO(o){sel={z:'none',...o};if(!winter)sel.z='none';renderPick();rr();show(0)}function load(i){loadO(favs[i])}
@@ -200,61 +193,23 @@ body.min #mz{position:fixed;inset:0;display:grid;gap:6px;background:var(--bg);pa
 @media(min-width:760px){body.min #mz{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}#mz>.r{grid-column:1/-1}#mz .mc{justify-content:center}}`;document.head.append(css);
 function minz(on){mm=on;document.body.classList.toggle('min',on);if(on&&!WK.length)renderWeek();renderPick();rr()}
 function paint(){const r=sc(sel);
- const dots=k=>`<button class=mk data-k=${k} onclick=lk(this.dataset.k);paint()>${NM[k]}${lock[k]?' 🔒':' 🔓'}</button>`+D[k].map(x=>`<button class='md ${pc(x)} ${sel[k]==x.id?'on':''}' style='background-color:${x.hex}' title='${x.label}' aria-label='${x.label}' data-k=${k} data-v=${x.id} onclick=pk(this.dataset.k,this.dataset.v)>${x.id=='tee'?'T':/^polo/.test(x.id)?'P':x.id=='none'?'✕':''}</button>`).join('');
- const rows=q=>[...document.querySelectorAll(q)];
+ const dots=k=>`<button class=mk data-k=${k} onclick=clearK(this.dataset.k)>${NM[k]}${tick[k].length?' ('+tick[k].length+')':''}</button>`+D[k].map(x=>`<button class='md ${pc(x)} ${tick[k].includes(x.id)?'on':''}' style='background-color:${x.hex}' title='${x.label}' aria-label='${x.label}' data-k=${k} data-v=${x.id} onclick=pk(this.dataset.k,this.dataset.v)>${x.id=='tee'?'T':/^polo/.test(x.id)?'P':x.id=='none'?'&times;':tick[k].includes(x.id)?'&#10003;':''}</button>`).join('');const rows=q=>[...document.querySelectorAll(q)];
  const pick=(title,q)=>`<select aria-label='${title}' data-q='${q}' onchange=document.querySelectorAll(this.dataset.q)[+this.value].click()><option>${title}</option>${rows(q).map((e,i)=>`<option value=${i}>${i+1}. ${[...e.querySelectorAll('span')].map(n=>n.textContent).join(' ')} (${e.querySelector('.sc').textContent})</option>`).join('')}</select>`;
  const buy=`<select aria-label='Buy next'><option>Buy next</option>${rows('#gap>div').map(d=>`<optgroup label='${d.querySelector('h3').textContent}'>${[...d.querySelectorAll('.li')].map(e=>`<option>${e.querySelector('span').firstChild.textContent} ${e.querySelector('.sc').textContent}</option>`).join('')}</optgroup>`).join('')}</select>`;
  mz.innerHTML=`<div class=r><button class=btn onclick=minz(false)>Full view</button><select aria-label=Occasion onchange=setOcc(this.value)>${Object.keys(OCC).map(o=>`<option ${o==occ?'selected':''}>${o}</option>`).join('')}</select><input aria-label=Temperature type=number min=5 max=45 step=0.5 value=${T} style='width:62px' onchange=setT(this.value)>°C<button class='btn ${winter?'pri':''}' onclick=toggleWinter()>❄</button><button class=btn onclick=d3=!d3;paint()>${d3?'2D':'3D'}</button></div>
  <div id=mp><div>${fig(sel)}</div><div class=ms><b>${r.tot}</b>${rating(r.tot)}<p>${r.N[0]||r.P[0]||''}</p></div></div>
  <div class=mc><div class=r>${dots('s')}</div><div class=r>${dots('t')} ${dots('b')}</div>${winter?`<div class=r>${dots('z')}</div>`:''}
- <div class=r><button class=mk onclick=lk('h');paint()>Shoes${lock.h?' 🔒':' 🔓'}</button><select aria-label=Shoes data-k=h onchange=pk(this.dataset.k,this.value)>${D.h.map(x=>`<option value=${x.id} ${sel.h==x.id?'selected':''}>${x.label}</option>`).join('')}</select></div>
+ <div class=r><select aria-label=Shoes onchange=pk('h',this.value)><option>Shoes${tick.h.length?' ('+tick.h.length+' ticked)':''}</option>${D.h.map(x=>`<option value=${x.id}>${tick.h.includes(x.id)?'&#10003; ':''}${x.label}</option>`).join('')}</select>${tick.h.length?`<button class=mk onclick=clearK('h')>Clear</button>`:''}</div>
  <div class=r><button class=btn onclick=shuffle()>🎲 Shuffle</button><button class=btn onclick=best()>✨ Best</button><button class=btn onclick=fav()>♥ Save</button><button class=btn onclick=setC('A');paint()>A: ${C.A?sc(C.A).tot:'set'}</button><button class=btn onclick=setC('B');paint()>B: ${C.B?sc(C.B).tot:'set'}</button></div>
- <div class=mg>${pick('Top 10','#top .li')}${pick('Week','#week .li')}${pick('Favourites','#favs .li')}${buy}
+ <div class=mg>${pick('Standings','#top .li')}${pick('Week','#week .li')}${pick('Favourites','#favs .li')}${buy}
  <select aria-label='Weight' id=mw onchange=$('mwv').value=W[this.value]>${Object.keys(W).map(k=>`<option value=${k}>${FN[k]}</option>`).join('')}</select><input aria-label='Weight value' id=mwv type=range min=0 max=50 value=${W.harm} onchange=W[$('mw').value]=+this.value;renderW();rr()></div></div>`;
  if(d3&&window.THREE)m3()}
 const R1=renderRes;renderRes=function(){R1();if(mm)paint()};
 const r1=rr;rr=function(){r1();if(mm)paint()};
-const TB=['Builder','Top 10','Compare','Week','Wardrobe gaps'];$('nav').innerHTML=TB.map((t,i)=>`<button onclick="show(${i})">${t}</button>`).join('');
-function show(i){document.querySelectorAll('.tab').forEach((e,j)=>e.classList.toggle('on',i==j));[...$('nav').children].forEach((b,j)=>b.classList.toggle('on',i==j));if(i==3&&!$('week').innerHTML)renderWeek()}
+const TB=['Builder','Standings','Compare','Week','Wardrobe gaps'];$('nav').innerHTML=TB.map((t,i)=>`<button onclick="show(${i})">${t}</button>`).join('');
+function show(i){document.querySelectorAll('.tab').forEach((e,j)=>e.classList.toggle('on',i==j));[...$('nav').children].forEach((b,j)=>b.classList.toggle('on',i==j));if(i==3&&!$('week').innerHTML)renderWeek();if(i==4)renderGap()}
 $('occ').innerHTML=Object.keys(OCC).map(o=>`<option>${o}</option>`).join('');
-renderPick();renderW();setT(27);show(0);if(innerWidth<700)toggleM();
-</script><script>
-/* Locked compare tab: ranks every combination of the unlocked items */
-(()=>{
-const st=document.createElement('style');
-st.textContent=`.lcr{display:flex;align-items:center;gap:8px;margin-bottom:8px}.lcr>span{width:70px;flex:none;font-size:13px;color:var(--mut)}.lcr select{flex:1;min-width:0;max-width:340px;min-height:40px}.lcr .btn{width:118px;flex:none}details.li{display:block;cursor:default}details.li summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:30px}details.li summary::-webkit-details-marker{display:none}details.li summary .sc{margin-left:auto}.lcn{flex:1;min-width:0}`;
-document.head.append(st);
-const sec=document.createElement('section');sec.className='tab';sec.id='t5';
-sec.innerHTML=`<div class=card><h3>Locked compare</h3><div class=mut style='margin-bottom:12px'>Lock the items you want to keep. Every combination of the others is ranked below. Locks are shared with the Builder.</div><div id=lcpick></div></div><div class=card><h3 id=lct></h3><div id=lcl></div></div>`;
-document.querySelector('main').append(sec);
-const nb=document.createElement('button');nb.textContent='Locked compare';nb.onclick=()=>show(5);$('nav').append(nb);
-let limit=10,sig='',open=new Set(),list=[];
-const id=o=>SL.map(k=>o[k]).join('|');
-function fill(d){
- const n=+d.dataset.i,o=list[n].o,r=sc(o),box=d.lastElementChild;
- const svg=fig(o).replace(/(id=.|url[(]#)(pp|zp)/g,'$1lc'+n+'$2');
- box.innerHTML=svg+`<div class=mut style='margin-bottom:8px'>${lab(o)}</div>${bars(r.f)}<h3 style='margin-top:10px'>Pros</h3><ul class='pc p'>${r.P.map(x=>`<li>${x}</li>`).join('')||'<li>None found</li>'}</ul><h3>Cons</h3><ul class='pc c'>${r.N.map(x=>`<li>${x}</li>`).join('')||'<li>None found</li>'}</ul>`;
-}
-function draw(){
- if(!sec.classList.contains('on'))return;
- $('lcpick').innerHTML=SL.map(k=>`<div class=lcr><span>${NM[k]}</span><select aria-label='${NM[k]}' data-k=${k} onchange=pk(this.dataset.k,this.value)>${D[k].map(x=>`<option value=${x.id} ${sel[k]==x.id?'selected':''}>${x.label}</option>`).join('')}</select><button class='btn ${lock[k]?'pri':''}' aria-pressed=${!!lock[k]} data-k=${k} onclick=lk(this.dataset.k)>${lock[k]?'🔒 Locked':'🔓 Unlocked'}</button></div>`).join('');
- const free=SL.filter(k=>!lock[k]);
- const s=JSON.stringify([SL.map(k=>lock[k]?sel[k]:'*'),occ,T,winter,W]);
- if(s!=sig){sig=s;limit=10;open.clear()}
- if(!free.length){list=[];$('lct').textContent='Nothing to compare';$('lcl').innerHTML='<div class=mut>Unlock at least one item to compare its options.</div>';return}
- list=all().filter(x=>ok(x.o));
- $('lct').textContent=list.length+' options for '+free.map(k=>NM[k].toLowerCase()).join(', ');
- $('lcl').innerHTML=`<div class=mut style='margin-bottom:8px'>${occ} at ${T}°C</div>`+list.slice(0,limit).map((x,i)=>`<details class=li data-i=${i} ${open.has(id(x.o))?'open':''}><summary><b>#${i+1}</b><div class=mini>${free.map(k=>`<i style='background:${g(k,x.o[k]).hex}'></i>`).join('')}</div><span class=lcn>${free.map(k=>g(k,x.o[k]).label).join(' · ')}${SL.every(k=>x.o[k]==sel[k])?` <span class=win>(current)</span>`:''}</span><span class=sc>${x.tot}</span></summary><div></div></details>`).join('')+(list.length>limit?`<button class=btn id=lcm>Show 10 more (${list.length-limit} left)</button>`:'');
- $('lcl').querySelectorAll('details').forEach(d=>{
-  if(d.open)fill(d);
-  d.ontoggle=()=>{const key=id(list[+d.dataset.i].o);if(d.open){open.add(key);fill(d)}else open.delete(key)};
- });
- const m=$('lcm');if(m)m.onclick=()=>{limit+=10;draw()};
-}
-const p0=renderPick;renderPick=function(){p0();draw()};
-const r0=rr;rr=function(){r0();draw()};
-const s0=show;show=function(i){s0(i);draw()};
-})();
+sel={z:`none`,...all().find(x=>ok(x.o)).o};renderPick();renderW();setT(22);show(0);if(innerWidth<700)toggleM();
 </script>
 <script>
 /* Previous and next arrows beside each garment on the preview */
@@ -267,7 +222,7 @@ function add(box,three){
  SL.forEach(k=>[-1,1].forEach(d=>{
   const b=document.createElement('button'),word=(d<0?'Previous ':'Next ')+NM[k].toLowerCase();
   b.className='ar '+(d<0?'al':'an');b.textContent=d<0?'‹':'›';b.title=word;b.setAttribute('aria-label',word);b.dataset.a=k+d;b.style.top=Y[k]+'%';
-  b.onclick=()=>{const a=D[k],i=a.findIndex(x=>x.id==sel[k]);pk(k,a[(i+d+a.length)%a.length].id);const n=document.querySelector((mm?'#mp':'#res')+` [data-a=${k+d}]`);if(n)n.focus({preventScroll:true})};
+  b.onclick=()=>{const a=D[k],i=a.findIndex(x=>x.id==sel[k]);use(k,a[(i+d+a.length)%a.length].id);const n=document.querySelector((mm?'#mp':'#res')+` [data-a=${k+d}]`);if(n)n.focus({preventScroll:true})};
   box.append(b);
  }));
 }
